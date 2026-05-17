@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+    
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Tailwind config for custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'app-gold': '#D4AF37',
+                        'app-dark-bg': '#101010',
+                        'app-medium-bg': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 3. Load Font Awesome for Icons and Inter font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply custom gold and font configuration */
+        :root {
+            --app-gold: #D4AF37;
+            --app-dark-bg: #101010;
+        }
+
+        /* Consistent dark background style */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--app-dark-bg);
+            background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 80%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: white; 
+        }
+
+        /* Utility classes for the specific gold color */
+        .text-app-gold { color: var(--app-gold); }
+        .border-app-gold { border-color: var(--app-gold); }
+        
+        /* Video Player Area Styling */
+        .video-container-wrapper {
+            background-color: #000;
+            padding: 10px; /* Outer decorative padding */
+            border-bottom: 1px solid var(--app-gold);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .video-player-area {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+        }
+
+        .video-placeholder-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Info card style for comments/suggestions */
+        .info-card {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--app-gold);
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.1);
+        }
+        
+        /* Ensure main content is scrollable below fixed header/above fixed navbar */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto; /* Enables scrolling for this section */
+            padding-bottom: 6rem; /* Space for the fixed bottom nav */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+        
+        /* Styled suggestions card for better visual appeal */
+        .suggestion-card {
+            background-color: #1a1a1a;
+            border-left: 3px solid var(--app-gold);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .suggestion-card:hover {
+            background-color: #262626;
+            transform: scale(1.02);
+        }
+
+        /* Toast Container for messages */
+        .toast-container {
+            bottom: calc(4rem + 1rem); /* 4rem for navbar height + 1rem margin */
+        }
+    </style>
+</head>
+<body class="selection:bg-app-gold selection:text-app-dark-bg">
+    <!-- Fixed Top Bar with Navigation -->
+    <header class="sticky top-0 z-10 p-4 bg-app-dark-bg/90 backdrop-blur-sm border-b border-app-gold/20 flex items-center justify-between max-w-lg mx-auto w-full">
+        <!-- Back Button -->
+        <button id="back-btn" class="text-app-gold text-2xl p-1 rounded-full hover:bg-app-gold/20 transition duration-150">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <!-- Title/Spacer -->
+        <span class="text-lg font-semibold text-gray-400">Video Player</span>
+        <!-- Actions -->
+        <div class="space-x-4">
+            <button id="share-btn" class="text-app-gold text-xl hover:text-white transition duration-150">
+                <i class="fas fa-share-alt"></i>
+            </button>
+            <button id="download-btn" class="text-app-gold text-xl hover:text-white transition duration-150">
+                <i class="fas fa-download"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Video Player Area -->
+    <div class="video-container-wrapper w-full max-w-lg mx-auto">
+        <div class="video-player-area rounded-xl overflow-hidden">
+            <div class="video-placeholder-content">
+                <i class="fas fa-video text-app-gold text-5xl mb-3 opacity-80"></i>
+                <p class="text-app-gold font-bold text-xl">Video Playback Placeholder</p>
+                <p class="text-sm text-gray-400">Content from the selected Vibe</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area (Scrollable) -->
+    <main class="main-content">
+        <div class="max-w-lg mx-auto p-4 space-y-6">
+
+            <!-- Video Details & Actions -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-bold text-app-gold">Exploring Hidden Caves of the North</h2>
+                <div class="flex items-center justify-between text-sm text-gray-400">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-user-circle text-lg text-app-gold"></i>
+                        <span class="text-app-gold font-medium">@AdventureSeeker</span>
+                        <span class="text-xs text-gray-500">• 1 day ago</span>
+                    </div>
+                    <span class="text-gray-300">1.2K Views</span>
+                </div>
+                
+                <!-- Interaction Bar -->
+                <div class="flex justify-around py-3 rounded-xl bg-app-medium-bg/70 border border-app-gold/30">
+                    <button class="flex flex-col items-center text-gray-400 hover:text-app-gold transition duration-150">
+                        <i class="far fa-heart text-xl"></i>
+                        <span class="text-xs mt-1">1.2K</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400 hover:text-app-gold transition duration-150">
+                        <i class="far fa-comment-dots text-xl"></i>
+                        <span class="text-xs mt-1">345</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400 hover:text-app-gold transition duration-150">
+                        <i class="fas fa-plus-circle text-xl"></i>
+                        <span class="text-xs mt-1">Follow</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400 hover:text-app-gold transition duration-150">
+                        <i class="fas fa-flag text-xl"></i>
+                        <span class="text-xs mt-1">Report</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Description/Comments Section -->
+            <div class="info-card p-4 rounded-xl">
+                <h3 class="text-lg font-semibold mb-2 text-app-gold">Comments (345)</h3>
+                <p class="text-gray-300 text-sm mb-4">
+                    What an amazing journey! The lighting in that second cave was unbelievable. Remember to always respect nature! #caveexploration
+                </p>
+
+                <!-- Comment Input -->
+                <div class="relative mt-4">
+                    <input type="text" id="comment-input" placeholder="Add a comment..." class="w-full p-3 rounded-full bg-app-dark-bg/50 border border-gray-600 text-white placeholder-gray-500 focus:border-app-gold focus:ring-1 focus:ring-app-gold pr-10" />
+                    <button id="send-comment-btn" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-app-gold hover:text-white transition duration-150">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Suggested Videos -->
+            <div class="space-y-3">
+                <h3 class="text-xl font-bold text-app-gold border-b border-app-gold/50 pb-1">Suggested for You</h3>
+                
+                <!-- Suggestion 1 -->
+                <div class="suggestion-card p-3 rounded-lg flex items-center space-x-3 cursor-pointer">
+                    <div class="flex-shrink-0 w-16 h-12 bg-gray-700 rounded flex items-center justify-center">
+                        <i class="fas fa-mountain text-app-gold text-lg"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-semibold truncate">Hiking the Dolomites: A 3-Day Trek</p>
+                        <p class="text-xs text-gray-400">@NatureExplorer • 2.5K views</p>
+                    </div>
+                </div>
+                
+                <!-- Suggestion 2 -->
+                <div class="suggestion-card p-3 rounded-lg flex items-center space-x-3 cursor-pointer">
+                    <div class="flex-shrink-0 w-16 h-12 bg-gray-700 rounded flex items-center justify-center">
+                        <i class="fas fa-campground text-app-gold text-lg"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-semibold truncate">Ultimate Camping Gear Review 2024</p>
+                        <p class="text-xs text-gray-400">@GearHead • 890 views</p>
+                    </div>
+                </div>
+
+                <!-- Suggestion 3 -->
+                <div class="suggestion-card p-3 rounded-lg flex items-center space-x-3 cursor-pointer">
+                    <div class="flex-shrink-0 w-16 h-12 bg-gray-700 rounded flex items-center justify-center">
+                        <i class="fas fa-water text-app-gold text-lg"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-sm font-semibold truncate">Kayaking the Grand Canyon Rivers</p>
+                        <p class="text-xs text-gray-400">@RiverRat • 4.1K views</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (reused from main page) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-black/70 backdrop-blur-sm border-t border-app-gold/20 shadow-2xl z-40">
+        <div class="flex justify-around items-center h-16 max-w-lg mx-auto">
+            <!-- Home -->
+            <a href="./vibe_videos.html" id="nav-home" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-home"></i>
+            </a>
+            <!-- Search -->
+            <a href="#" id="nav-search" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-search"></i>
+            </a>
+            <!-- Profile (User Circle) -->
+            <a href="#" id="nav-profile" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-user-circle"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Toast Container (for messages like "Coming Soon") -->
+    <div class="toast-container fixed bottom-20 right-5 z-50 space-y-2"></div>
+
+    <script>
+        // --- Application Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            /**
+             * Simple Toast/Notification Box utility function.
+             */
+            function showToast(message, type = 'info') {
+                const toastContainer = document.querySelector('.toast-container');
+                if (!toastContainer) {
+                    console.error("Toast container not found.");
+                    return;
+                }
+
+                const toast = document.createElement('div');
+                toast.className = `p-3 rounded-lg shadow-xl text-sm transition-opacity duration-300`;
+                
+                if (type === 'gold') {
+                    toast.classList.add('bg-[#D4AF37]', 'text-[#101010]');
+                } else if (type === 'error') {
+                    toast.classList.add('bg-red-600', 'text-white');
+                } else {
+                    toast.classList.add('bg-gray-700', 'text-white');
+                }
+
+                toast.textContent = message;
+                toastContainer.appendChild(toast);
+
+                // Hide and remove the toast after 3 seconds
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // 1. Back button functionality
+            document.getElementById('back-btn').addEventListener('click', () => {
+                // Navigate back to the list of videos
+                window.location.href = 'vibe_videos.html';
+            });
+            
+            // 2. Share and Download buttons (placeholders)
+            document.getElementById('share-btn').addEventListener('click', () => {
+                showToast("Share link copied to clipboard!", 'gold');
+                // document.execCommand('copy'); // For actual clipboard copy
+            });
+            document.getElementById('download-btn').addEventListener('click', () => {
+                showToast("Video queued for offline download!", 'info');
+            });
+
+            // 3. Send Comment functionality
+            document.getElementById('send-comment-btn').addEventListener('click', () => {
+                const commentInput = document.getElementById('comment-input');
+                if (commentInput.value.trim() !== "") {
+                    showToast("Comment added successfully!", 'gold');
+                    commentInput.value = ""; // Clear input
+                } else {
+                    showToast("Please enter a comment.", 'info');
+                }
+            });
+
+            // 4. Suggested Videos click (placeholder)
+            document.querySelectorAll('.suggestion-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    showToast("Loading suggested video...", 'info');
+                    // In a real app, this would change the video source and update the page content
+                });
+            });
+
+            // 5. Bottom Navigation Bar click handlers (Search and Profile are placeholders)
+            const navSearch = document.getElementById('nav-search');
+            const navProfile = document.getElementById('nav-profile');
+
+            navSearch.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Search is coming soon!", 'info');
+            });
+
+            navProfile.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Profile settings are coming soon!", 'info');
+            });
+            
+            // Nav Home is now set to go back to vibe_videos.html
+        });
+    </script>
+
+    <body>
+    <h1>Hello from External Script!</h1>
+    <script src="video player.js"></script> 
+    <!-- The script tag is usually placed before the closing </body> tag -->
+</body>
+</body>
+</html>

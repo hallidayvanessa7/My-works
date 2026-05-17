@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb Example</title>
+</head>
+<body>
+    <center>
+        <button onclick="document.getElementById('bulbImage').src = 'image/bulboff.gif'">OFF</button>
+
+        <img id="bulbImage" src="image/bulboff.gif" alt="bulb">
+
+        <button onclick="document.getElementById('bulbImage').src = 'image/bulbon.gif'">ON</button>
+    </center>
+    <button onclick="document.getElementById('time').innerHTML = Date()">Date and time</button>
+    <p id="time"></p>
+
+    
+</body>
+</html>

@@ -1,0 +1,1 @@
+document.getElementById('p').innerHTML = "Message from external js file"

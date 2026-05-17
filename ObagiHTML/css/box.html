@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Box in css</title>
+
+        <style>
+            *{
+                margin: 60;
+                padding: 60;
+                box-sizing:content-box;
+                font-family: 'Trebuchet ';
+                font-size: 15px;
+            }
+
+            .card
+            {
+                background-color: violet;
+                width: 40%;
+                padding: 30px;
+                position: relative;
+                margin: 100px auto;
+                height: 200px;
+                border-radius: 20px;
+                display: flex;
+                flex-direction: column;
+                justify-content: end;
+            }
+
+            .box1
+            {
+                    background: turquoise;
+                    position: absolute;
+            }
+
+            img
+            {
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                position: absolute;
+                top: 0;
+                left: 490px;
+            }
+        </style>
+
+    </head>
+
+    <body>
+        <div class="card">
+            <h3>Name:Vanessa</h3>
+            <h3>Gender:Female</h3>
+            <h3>Complexion:Light brown</h3>
+        </div>
+
+        <img src="../Media/image/vanessa.png" alt="">
+
+    </body>
+</html>

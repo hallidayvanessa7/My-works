@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spotify Login Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: rgb(24, 23, 23);
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background-color: transparent;
+      color: white;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      border: 3px solid #333;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .login-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: black;
+      color: white;
+      border: 2px solid lightcyan;
+      border-radius: 30px;
+      padding: 12px 20px;
+      margin: 10px auto;
+      width: 100%;
+      max-width: 350px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: capitalize;
+    }
+
+    .login-button:hover {
+      color: lawngreen;
+      background-color: #111;
+      border-color: #444;
+    }
+
+    .login-button img {
+      width: 25px;
+      height: 25px;
+      margin-right: 12px;
+    }
+
+    .login-form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .login-form label {
+      color: white;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      background-color: #333;
+      color: white;
+      outline: none;
+      transition: background-color 0.3s, border 0.3s;
+    }
+
+    .login-form input::placeholder {
+      color: #aaa;
+    }
+
+    .login-form input:focus {
+      background-color: #444;
+      border: 1px solid #1db954;
+    }
+
+    .login-box p {
+      margin-top: 20px;
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .signup-link {
+      color: #1db954;
+      text-decoration: none;
+      margin-left: 5px;
+    }
+
+    .signup-link:hover {
+      text-decoration: underline;
+      color: #1ed760;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="../Media/image/SPOTIFY.jpeg" class="logo" alt="Spotify Logo" />
+    <h1>Log in to Spotify</h1>
+
+    <button class="login-button">
+      <img src="../Media/image/Apple_Logo-removebg-preview.png" alt="Apple" />
+      Continue with Apple
+    </button>
+
+    <button class="login-button">
+      <img src="../Media/image/Facebook-removebg-preview.png" alt="Facebook" />
+      Continue with Facebook
+    </button>
+
+    <button class="login-button">
+      <img src="../Media/image/Phone_Call_Png_-_Phone_Call_Logo__Transparent_Png___Transparent_Png_Image_-_PNGitem__1_-removebg-preview.png" alt="Phone" />
+      Continue with Phone Number
+    </button>
+
+    <button class="login-button">
+      <img src="../Media/image/Google-removebg-preview.png" alt="Google" />
+      Continue with Google
+    </button>
+
+    <form class="login-form">
+      <label for="email">Email or Username</label>
+      <input type="text" id="email" placeholder="Enter email or username" />
+    </form>
+
+    <p>Don't have an account?
+      <a href="#" class="signup-link">Create one :)</a>
+    </p>
+  </div>
+</body>
+</html>

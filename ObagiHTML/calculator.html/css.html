@@ -1,0 +1,96 @@
+/* Custom Font */
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Inter:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Deep, dark cosmic/cyber background */
+            background: linear-gradient(135deg, #0a0a0a, #1a083a, #0d0014);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        /* Calculator Shell */
+        #calculator {
+            border: 2px solid #00f2fe; /* Neon Cyan Border */
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.4); /* Stronger outer glow */
+            background-color: #0d0014;
+            transform: skewX(-5deg); /* Unique, aggressive slant */
+        }
+        
+        /* Display Area (High-Contrast Cyber) */
+        .cyber-display {
+            background-color: #03010b;
+            border: 1px solid #ff00ff; /* Neon Magenta accent */
+            box-shadow: 0 0 15px #ff00ff, inset 0 0 5px #ff00ff;
+            font-family: 'Major Mono Display', monospace; /* Monospace for retro tech feel */
+        }
+        
+        .history-text {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .result-text {
+            color: #00f2fe; /* Neon Cyan main color */
+            text-shadow: 0 0 5px #00f2fe;
+        }
+
+        /* Base Button Style (Cyber Glow) */
+        .cyber-btn {
+            background-color: #1a1a2e; /* Dark purple/black */
+            color: #ff00ff; /* Neon Magenta text */
+            transition: all 0.15s ease;
+            font-family: 'Major Mono Display', monospace;
+            border: 1px solid #ff00ff;
+            box-shadow: 0 0 5px #ff00ff; /* Subtle glow */
+            transform: skewX(5deg); /* Counter-skew to align text */
+        }
+
+        /* Button Active/Press State */
+        .cyber-btn:active {
+            background-color: #00f2fe; /* Intense Cyan flash */
+            color: #1a1a2e;
+            box-shadow: 0 0 20px #00f2fe, 0 0 5px #ff00ff;
+            transform: skewX(5deg) scale(0.95);
+        }
+        
+        /* Operator Buttons */
+        .operator-btn {
+            background-color: #4b0082; /* Deep Indigo for operators */
+            color: #00f2fe; /* Neon Cyan text */
+            border: 1px solid #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+        .operator-btn:active {
+            background-color: #00f2fe;
+            color: #1a1a2e;
+        }
+
+        /* Equals Button (High-Energy Pink) */
+        .equals-btn {
+            background-color: #ff00ff;
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border: 2px solid #fff;
+            box-shadow: 0 0 25px #ff00ff;
+            transform: skewX(5deg);
+        }
+        .equals-btn:active {
+            background-color: #fff;
+            box-shadow: 0 0 5px #fff;
+        }
+
+        /* Clear/Functionality Buttons (Yellow/Green accents) */
+        .clear-btn, .mode-btn {
+            background-color: #2e2e2e;
+            color: #f7ff00; /* Neon Yellow */
+            border: 1px solid #f7ff00;
+            box-shadow: 0 0 10px rgba(247, 255, 0, 0.4);
+        }
+        .clear-btn:active, .mode-btn:active {
+            background-color: #f7ff00;
+            color: #1a1a2e;
+        }

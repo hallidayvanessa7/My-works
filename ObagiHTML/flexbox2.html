@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Flexbox in css</title>
+        <style>
+            *{
+                margin: 0px;
+                padding: 0px;
+                text-align: left;
+                font-size: 20px;
+                color: black;
+            }
+            .child{
+                width: 200px;
+                height: 200px;
+                background-color: aqua;
+            }
+            .parent-container{
+                border: 3px dark gray;
+                display: flex;
+                /* justify-content: space-evenly; */
+                /* justify-content: center; */
+                justify-content: flex-end;
+                justify-content: row-reverse;
+                flex-direction: row-reverse;
+                height: 500px;
+                /* align-items: center; */
+                align-items: end;
+                flex-direction: column;
+                justify-content: space-around;
+            }
+        </style>
+    </head>
+<body>
+    <div class="parent-container">
+    <div class="child">1</div>
+    <div class="child">2</div>
+    <div class="child">3</div>
+    <div class="child">4</div>
+    </div>
+</body>
+</html>

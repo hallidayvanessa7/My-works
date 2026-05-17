@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <textarea id="text"></textarea>
+    <button onclick="rank()">Submit</button>
+    <p id="say"></p>
+</body>
+<script>
+    function rank(){
+        var age = document.getElementById('text').value
+        if (age > 17){
+            document.getElementById('say').innerHTML = ("You are an adult");
+        }
+        else{
+            document.getElementById('say').innerHTML = ("Sorry, you are a minor")
+        }
+        
+        
+    }
+</script>
+</html>

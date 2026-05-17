@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Site Milestone 2 - Bootstrap 5.3</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="js/bootstrap.min.js"></script> 
+   
+    
+    <style>
+        @media (min-width: 768px) {
+            .sidebar {
+                width: 250px;
+                height: 100vh;
+                position: fixed;
+                left: 0;
+                top: 0;
+                background-color: #212529; 
+                padding: 20px;
+                z-index: 1000;
+            }
+            .main-content { margin-left: 250px; } 
+        }
+
+        .carousel-item {
+            height: 450px;
+            text-align: center;
+            line-height: 450px; 
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .client-track {
+            display: flex;
+            width: calc(200px * 20); 
+            animation: scroll 25s linear infinite;
+        }
+        .client-image {
+            width: 100px;
+            height: 100px;
+            background: #dee2e6;
+            border-radius: 50%;
+            margin: 0 40px;
+            flex-shrink: 0;
+        }
+
+       
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-180px * 10)); }
+        }
+
+       
+        .map-container iframe {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar d-none d-md-block text-white">
+        <h2 class="h4 mb-5 border-bottom pb-3">Love Bandit Fashion</h2>
+        <ul class="nav flex-column gap-2">
+            <li class="nav-item"><a href="#" class="nav-link text-white p-0">Home</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-secondary p-0">Collections</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-secondary p-0">Services</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-secondary p-0">Contacts</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-secondary p-0">Others</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        
+        <div id="We are fashionHero's" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active bg-info text-white"><img src="Image/Screenshot 2026-01-14 152110.png" alt="">: Summer Collection</div>
+                <div class="carousel-item bg-primary text-white"><img src="Image/Screenshot 2026-01-14 152156.png" alt="">: Autumn Styles</div>
+                <div class="carousel-item bg-primary text-white"><img src="Image/Screenshot 2026-01-14 152232.png" alt="">: Winter Essentials</div>
+                <div class="carousel-item bg-secondary text-white"><img src="Image/Screenshot 2026-01-14 152255.png" alt="">: Spring Look</div>
+                <div class="carousel-item bg-dark text-white">
+                    <img src="Image/Screenshot 2026-01-14 152301.png" alt="">
+                    : Formal Wear
+                </div>
+                <div class="carousel-item bg-secondary text-white"><img src="Image/Screenshot 2025-10-31 210600.png" alt="">:Accessories</div>
+            </div>
+        </div>
+
+        <div class="container py-5">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 text-center p-4">
+                        <h3 class="h5">Style Concierge</h3>
+                        <p class="text-muted small">Personalized fashion advice for your unique body type.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 text-center p-4">
+                        <h3 class="h5">Express Delivery</h3>
+                        <p class="text-muted small">We ship your fashion favorites worldwide in 48 hours.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 text-center p-4">
+                        <h3 class="h5">Quality Garments</h3>
+                        <p class="text-muted small">Hand-picked fabrics designed for durability and comfort.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <h6 class="text-uppercase fw-bold small mb-3">Quick Resources</h6>
+                <div class="d-flex gap-4">
+                    <a href="#" class="link-dark text-decoration-none small">Size Guide</a>
+                    <a href="#" class="link-dark text-decoration-none small">Returns</a>
+                    <a href="#" class="link-dark text-decoration-none small">Gift Cards</a>
+                </div>
+            </div>
+
+            <h6 class="text-uppercase fw-bold small mb-4">Our Featured Clients</h6>
+            <div class="overflow-hidden bg-light py-4 mb-5 rounded">
+                <div class="client-track">
+                    <div class="client-1"></div><div class="client-image">Alex</div>
+                    <div class="client-2"></div><div class="client-image"></div>
+                    <div class="client-3"></div><div class="client-image"></div>
+                    <div class="client-4"></div><div class="client-image"></div>
+                    <div class="client-5"></div><div class="client-image"></div>
+                    <div class="client-6"></div><div class="client-image"></div>
+                </div>
+            </div>
+
+            <footer class="bg-dark text-white p-5 rounded-4">
+                <div class="row gy-4">
+                    <div class="col-md-4">
+                        <h6 class="fw-bold mb-3">Contact Details</h6>
+                        <p class="small text-secondary mb-1">123 Trend Street, PH</p>
+                        <p class="small text-secondary mb-1">Email: info@Lovebanditfashion.com</p>
+                        <p class="small text-secondary">Phone: +234 20 7946 0000</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="fw-bold mb-3">Find Us</h6>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.750776510348!2d2.2980875!3d48.8620401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fdf39641401%3A0xc6c7689c1edb95f2!2sAvenue%20Montaigne!5e0!3m2!1sen!2s!4v1700000000000"></iframe>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <h6 class="fw-bold mb-3">Socials</h6>
+                        <div class="d-flex justify-content-md-end gap-2 mb-4">
+                            <div class="bg-secondary rounded-circle" style="width:25px; height:25px;"></div>
+                            <div class="bg-secondary rounded-circle" style="width:25px; height:25px;"></div>
+                            <div class="bg-secondary rounded-circle" style="width:25px; height:25px;"></div>
+                        </div>
+                        <p class="x-small text-secondary mt-3">© 2026 FashionSite. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

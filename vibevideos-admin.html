@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VibeVideos — Admin Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#FF3385;--cyan:#33A1FF;--purple:#9B5DE5;--lavender:#C9B8FF;
+  --lime:#39FF14;--bg:#0D0D14;--bg2:#13131F;--bg3:#1A1A2E;
+  --surface:#1E1E30;--surface2:#252538;--border:rgba(155,93,229,.18);
+  --border2:rgba(255,255,255,.06);--text:#F0EEF8;--text2:#9D9DB5;--text3:#5C5C7A;
+  --red:#FF4D6A;--yellow:#FFB700;--green:#00E5A0;
+  --grad:linear-gradient(135deg,#FF3385,#33A1FF);
+  --grad-p:linear-gradient(135deg,#9B5DE5,#FF3385);
+  --grad-g:linear-gradient(135deg,#00E5A0,#33A1FF);
+  --fw:var(--font-display);--sidebar-w:260px;--topbar-h:64px;
+  --r:14px;--rs:8px;--shadow:0 4px 24px rgba(0,0,0,.4);
+  --gp:0 0 20px rgba(255,51,133,.3);--gc:0 0 20px rgba(51,161,255,.3);
+  --font-d:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;--font-m:'DM Mono',monospace;
+}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:10px}
+
+/* SIDEBAR */
+#sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;overflow-y:auto}
+.sl{padding:24px 20px 20px;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:12px}
+.lm{width:40px;height:40px;background:var(--grad);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:var(--gp);flex-shrink:0}
+.lt{font-family:var(--font-d);font-weight:800;font-size:14px;line-height:1.2}
+.lt span{display:block;font-size:10px;font-weight:500;color:var(--text2);font-family:var(--font-b);letter-spacing:1px;text-transform:uppercase}
+.sa{margin:12px;padding:10px 12px;background:rgba(255,77,106,.12);border:1px solid rgba(255,77,106,.3);border-radius:var(--rs);font-size:11px;color:var(--red);display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s}
+.sa:hover{background:rgba(255,77,106,.2)}
+.ad{width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;animation:pulse 2s infinite}
+.ns{padding:8px 12px 4px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-weight:600;margin-top:8px}
+.ni{display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer;font-size:13.5px;color:var(--text2);transition:all .15s;border-left:3px solid transparent}
+.ni:hover{color:var(--text);background:rgba(155,93,229,.08)}
+.ni.active{color:var(--text);background:rgba(155,93,229,.12);border-left-color:var(--purple)}
+.ni-icon{font-size:17px;width:20px;text-align:center;flex-shrink:0}
+.nb{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;font-family:var(--font-m)}
+.nb.y{background:var(--yellow);color:#000}.nb.g{background:var(--green);color:#000}
+.sf{margin-top:auto;padding:16px;border-top:1px solid var(--border2)}
+.ac{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border-radius:var(--rs);cursor:pointer}
+.av{width:34px;height:34px;background:var(--grad);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.an{font-size:13px;font-weight:600}.ar{font-size:11px;color:var(--purple)}
+
+/* MAIN */
+#main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+#topbar{height:var(--topbar-h);background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:50}
+.tt{font-family:var(--font-d);font-weight:700;font-size:18px;flex:1}
+.tt span{color:var(--text2);font-size:13px;font-weight:400;margin-left:10px;font-family:var(--font-b)}
+.sb{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border2);border-radius:50px;padding:8px 16px;width:260px}
+.sb input{background:none;border:none;outline:none;color:var(--text);font-family:var(--font-b);font-size:13px;width:100%}
+.sb input::placeholder{color:var(--text3)}
+.ta{display:flex;align-items:center;gap:10px}
+.ib{width:38px;height:38px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;position:relative;transition:all .15s}
+.ib:hover{border-color:var(--purple);background:rgba(155,93,229,.1)}
+.nd{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--bg2)}
+.sp{display:flex;align-items:center;gap:6px;background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.3);border-radius:50px;padding:6px 14px;font-size:12px;color:var(--green);font-family:var(--font-m)}
+.sd{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+
+/* CONTENT */
+#content{flex:1;padding:28px;overflow-y:auto}
+.page{display:none;animation:fadeIn .25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sli{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:22px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ct{font-family:var(--font-d);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+/* KPI */
+.kpi{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.kpi:hover{transform:translateY(-2px);border-color:var(--border)}
+.kpi::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:50%;opacity:.08;transform:translate(20px,-20px)}
+.kpi.pk::before{background:var(--pink)}.kpi.cy::before{background:var(--cyan)}.kpi.pu::before{background:var(--purple)}.kpi.gr::before{background:var(--green)}.kpi.ye::before{background:var(--yellow)}.kpi.re::before{background:var(--red)}
+.kl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.kv{font-family:var(--font-d);font-size:30px;font-weight:800;line-height:1;margin-bottom:8px}
+.kpi.pk .kv{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.kpi.cy .kv{background:var(--grad-g);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.kpi.pu .kv{background:var(--grad-p);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.kpi.gr .kv{color:var(--green)}.kpi.ye .kv{color:var(--yellow)}.kpi.re .kv{color:var(--red)}
+.kc{font-size:12px;display:flex;align-items:center;gap:4px}.kc.up{color:var(--green)}.kc.dn{color:var(--red)}
+.ks{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:var(--font-b);transition:all .15s;text-decoration:none}
+.bp{background:var(--grad);color:#fff;box-shadow:0 2px 12px rgba(255,51,133,.3)}
+.bp:hover{opacity:.9;transform:translateY(-1px)}
+.bg{background:transparent;border:1px solid var(--border);color:var(--text2)}
+.bg:hover{border-color:var(--purple);color:var(--text);background:rgba(155,93,229,.08)}
+.bd{background:rgba(255,77,106,.15);border:1px solid rgba(255,77,106,.3);color:var(--red)}
+.bd:hover{background:rgba(255,77,106,.25)}
+.bs{background:rgba(0,229,160,.15);border:1px solid rgba(0,229,160,.3);color:var(--green)}
+.bs:hover{background:rgba(0,229,160,.25)}
+.bsm{padding:6px 12px;font-size:12px}.bxs{padding:4px 10px;font-size:11px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;font-family:var(--font-m)}
+.br{background:rgba(255,77,106,.15);color:var(--red);border:1px solid rgba(255,77,106,.25)}
+.bgn{background:rgba(0,229,160,.12);color:var(--green);border:1px solid rgba(0,229,160,.25)}
+.by{background:rgba(255,183,0,.12);color:var(--yellow);border:1px solid rgba(255,183,0,.25)}
+.bpu{background:rgba(155,93,229,.15);color:var(--lavender);border:1px solid rgba(155,93,229,.25)}
+.bc{background:rgba(51,161,255,.12);color:var(--cyan);border:1px solid rgba(51,161,255,.25)}
+.bgr{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--border2)}
+
+/* TABLE */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{text-align:left;padding:10px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);border-bottom:1px solid var(--border2);font-weight:600;white-space:nowrap}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border2);color:var(--text);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(155,93,229,.04)}
+.tdu{display:flex;align-items:center;gap:10px}
+.tda{width:32px;height:32px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.tdn{font-weight:600;font-size:13px}.tds{font-size:11px;color:var(--text2)}
+
+/* TOGGLE */
+.toggle{position:relative;width:40px;height:22px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.ttr{position:absolute;inset:0;background:var(--surface2);border-radius:22px;border:1px solid var(--border2);transition:.2s}
+.toggle input:checked+.ttr{background:var(--purple);border-color:var(--purple)}
+.tth{position:absolute;top:3px;left:3px;width:14px;height:14px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input:checked~.tth{transform:translateX(18px)}
+
+/* PROGRESS */
+.prog{height:6px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.pb{height:100%;border-radius:6px;background:var(--grad);transition:width 1s ease}
+.pb.gr{background:var(--grad-g)}.pb.ye{background:linear-gradient(90deg,var(--yellow),#FF9500)}.pb.re{background:linear-gradient(90deg,var(--red),#FF6B35)}
+
+/* SECTION */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.sti{font-family:var(--font-d);font-size:22px;font-weight:800}
+.ssu{color:var(--text2);font-size:13px;margin-top:3px}
+
+/* INPUT */
+.ig{margin-bottom:16px}
+.il{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rs);padding:10px 14px;color:var(--text);font-family:var(--font-b);font-size:13px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--purple)}
+select.input{cursor:pointer}
+textarea.input{resize:vertical;min-height:80px}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--surface);border-radius:var(--rs);padding:4px;margin-bottom:20px}
+.tab{flex:1;text-align:center;padding:9px 16px;border-radius:6px;font-size:13px;cursor:pointer;color:var(--text2);font-weight:500;transition:all .15s}
+.tab.active{background:var(--surface2);color:var(--text);font-weight:600}
+.tab:hover:not(.active){color:var(--text)}
+
+/* FLAG CARD */
+.fc{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:16px;display:flex;gap:14px;margin-bottom:12px;transition:border-color .15s}
+.fc:hover{border-color:var(--border)}
+.ft{width:100px;height:60px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.fi{flex:1}.fti{font-weight:600;font-size:13.5px;margin-bottom:4px}
+.fm{font-size:12px;color:var(--text2);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.fa{display:flex;gap:8px;flex-wrap:wrap}
+.fp{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:var(--text2)}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;background:var(--surface);border:1px solid var(--purple);border-radius:var(--rs);padding:14px 20px;font-size:13px;box-shadow:var(--shadow);z-index:9999;display:none;animation:sli .3s ease;max-width:320px}
+#toast.show{display:flex;align-items:center;gap:10px}
+
+/* LOGIN */
+#ls{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999}
+.lc{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px;width:420px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.llo{text-align:center;margin-bottom:32px}
+.llo .lm{width:60px;height:60px;font-size:28px;margin:0 auto 14px;border-radius:18px}
+.llo h1{font-family:var(--font-d);font-size:22px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.llo p{font-size:12px;color:var(--text2);margin-top:4px}
+.le{background:rgba(255,77,106,.12);border:1px solid rgba(255,77,106,.3);border-radius:var(--rs);padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:16px;display:none}
+.cw{position:relative;height:220px}
+
+/* FEATURE FLAGS */
+.fl{display:flex;flex-direction:column;gap:2px}
+.ff{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--bg3);border-radius:var(--rs);border:1px solid var(--border2)}
+.ffi h4{font-size:13.5px;font-weight:600;margin-bottom:2px}
+.ffi p{font-size:12px;color:var(--text2)}
+
+/* ENCODING */
+.ei{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bg3);border-radius:var(--rs);margin-bottom:8px;border:1px solid var(--border2)}
+.ep{flex:1}.en{font-size:13px;font-weight:500;margin-bottom:6px;display:flex;justify-content:space-between}
+.spin{width:18px;height:18px;border:2px solid var(--border2);border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+
+/* TIER CARDS */
+.tc{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:20px;position:relative}
+.tc.feat{border-color:var(--purple);box-shadow:0 0 20px rgba(155,93,229,.15)}
+.tp{font-family:var(--font-d);font-size:32px;font-weight:800;color:var(--lavender)}
+.tp span{font-size:14px;font-weight:400;color:var(--text2)}
+.tfe{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;color:var(--text2);border-bottom:1px solid var(--border2)}
+.tfe:last-child{border-bottom:none}.tfe.has{color:var(--text)}
+
+/* API KEY */
+.ak{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--bg3);border-radius:var(--rs);margin-bottom:8px;border:1px solid var(--border2)}
+.akv{font-family:var(--font-m);font-size:12px;color:var(--text2);flex:1}
+.akn{font-size:13px;font-weight:600;width:130px;flex-shrink:0}
+
+/* GEO */
+.gmap{width:100%;height:200px;background:var(--bg3);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid var(--border2)}
+.gdot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+
+/* MAINTENANCE */
+.mb{background:linear-gradient(135deg,rgba(255,183,0,.12),rgba(255,77,106,.12));border:1px solid rgba(255,183,0,.3);border-radius:var(--r);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+
+/* COST CALC */
+.cir{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.cr{background:var(--bg3);border-radius:var(--r);padding:20px;text-align:center;border:1px solid var(--border2)}
+.ctot{font-family:var(--font-d);font-size:40px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* NOTIF PREVIEW */
+.np{background:var(--bg3);border-radius:16px;padding:16px;border:1px solid var(--border2);display:flex;gap:12px}
+.ni2{width:40px;height:40px;background:var(--grad);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+
+/* STUDIO */
+.stf{background:var(--bg3);border-radius:var(--r);height:400px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--border);flex-direction:column;gap:12px;color:var(--text2);font-size:14px}
+
+/* STAT ROWS */
+.sr{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border2)}
+.sr:last-child{border-bottom:none}
+.live-t{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:13px;color:var(--green)}
+.ldot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite}
+
+/* UTILS */
+.gt{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mb20{margin-bottom:20px}.mt20{margin-top:20px}.mb14{margin-bottom:14px}
+.flex{display:flex}.fc2{flex-direction:column}.aic{align-items:center}.jb{justify-content:space-between}
+.f1{flex:1}.tr{text-align:right}.t2{color:var(--text2)}.tsm{font-size:12px}.fm2{font-family:var(--font-m)}.fb{font-weight:700}.wf{width:100%}
+.g8{gap:8px}.g10{gap:10px}.g14{gap:14px}.fw{flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="ls">
+  <div class="lc">
+    <div class="llo">
+      <div class="lm">▶</div>
+      <h1>VIBEVIDEOS ADMIN</h1>
+      <p>Secure Command Center — Authorized Personnel Only</p>
+    </div>
+    <div class="le" id="le">⚠️ Invalid credentials. Please try again.</div>
+    <div class="ig"><label class="il">Admin Email</label><input class="input" id="lem" type="email" placeholder="admin@vibevideos.com" value="admin@vibevideos.com"/></div>
+    <div class="ig"><label class="il">Password</label><input class="input" id="lep" type="password" placeholder="••••••••" value="admin123"/></div>
+    <button class="btn bp wf" style="justify-content:center;margin-top:8px" onclick="doLogin()">🔐 Sign In to Command Center</button>
+    <p style="text-align:center;font-size:11px;color:var(--text3);margin-top:16px">Demo: admin@vibevideos.com / admin123</p>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sl"><div class="lm">▶</div><div class="lt">VIBEVIDEOS <span>Admin Portal v2.4</span></div></div>
+  <div class="sa" onclick="showPage('mod');showToast('⚠️ 47 items need review','red')"><div class="ad"></div>47 items pending review</div>
+  <div class="ns">Overview</div>
+  <div class="ni active" onclick="showPage('dash')"><span class="ni-icon">🏠</span>Dashboard</div>
+  <div class="ni" onclick="showPage('anal')"><span class="ni-icon">📊</span>Analytics & KPIs</div>
+  <div class="ni" onclick="showPage('rt')"><span class="ni-icon">📡</span>Real-Time Monitor</div>
+  <div class="ns">Content</div>
+  <div class="ni" onclick="showPage('mod')"><span class="ni-icon">🛡️</span>Moderation Queue<span class="nb">47</span></div>
+  <div class="ni" onclick="showPage('vlib')"><span class="ni-icon">🎬</span>Video Library</div>
+  <div class="ni" onclick="showPage('dmca')"><span class="ni-icon">⚖️</span>DMCA & Copyright<span class="nb y">12</span></div>
+  <div class="ni" onclick="showPage('cats')"><span class="ni-icon">🏷️</span>Categories & Tags</div>
+  <div class="ns">Community</div>
+  <div class="ni" onclick="showPage('users')"><span class="ni-icon">👥</span>User Management</div>
+  <div class="ni" onclick="showPage('creat')"><span class="ni-icon">⭐</span>Creator Studio</div>
+  <div class="ni" onclick="showPage('roles')"><span class="ni-icon">🔑</span>Roles & Permissions</div>
+  <div class="ns">Monetization</div>
+  <div class="ni" onclick="showPage('ads')"><span class="ni-icon">📢</span>Ad Management</div>
+  <div class="ni" onclick="showPage('pay')"><span class="ni-icon">💸</span>Creator Payouts<span class="nb g">8</span></div>
+  <div class="ni" onclick="showPage('subs')"><span class="ni-icon">💎</span>Subscription Tiers</div>
+  <div class="ns">System</div>
+  <div class="ni" onclick="showPage('flags')"><span class="ni-icon">🚩</span>Feature Flags</div>
+  <div class="ni" onclick="showPage('notif')"><span class="ni-icon">📣</span>Push Notifications</div>
+  <div class="ni" onclick="showPage('api')"><span class="ni-icon">🔌</span>API & Integrations</div>
+  <div class="ni" onclick="showPage('cost')"><span class="ni-icon">🧮</span>Cost Calculator</div>
+  <div class="ni" onclick="showPage('sys')"><span class="ni-icon">⚙️</span>System Config</div>
+  <div class="sf">
+    <div class="ac"><div class="av">👑</div><div><div class="an">Super Admin</div><div class="ar">God Mode Active</div></div><span style="margin-left:auto;font-size:18px;cursor:pointer" onclick="logout()">🚪</span></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <header id="topbar">
+    <div class="tt" id="pt">Dashboard <span id="ps">Platform Overview</span></div>
+    <div class="sb"><span>🔍</span><input placeholder="Search users, videos, reports..."/></div>
+    <div class="ta">
+      <div class="sp"><div class="sd"></div>All Systems Operational</div>
+      <div class="ib">🌙</div>
+      <div class="ib" style="position:relative">🔔<div class="nd"></div></div>
+      <div class="ib" onclick="logout()">🚪</div>
+    </div>
+  </header>
+  <div id="content">
+></div>
+    <div class="tc"><div class="tsm" style="color:var(--yellow);margin-bottom:14px">👑 CREATOR PRO</div><div class="tp">$29.99 <span>/ month</span></div><div class="tsm t2" style="margin:8px 0 14px">142K subs · $4.2M MRR</div><div class="tfe has">✓ All Premium perks</div><div class="tfe has">✓ Advanced analytics</div><div class="tfe has">✓ Priority 4K encoding</div><div class="tfe has">✓ Custom branding</div><button class="btn bg bsm" style="margin-top:14px;width:100%;justify-content:center" onclick="showToast('✏️ Editing Creator Pro tier')">Edit</button></div>
+  </div>
+  <div class="card"><div class="ch"><div class="ct">🎟️ Discount Codes</div><button class="btn bg bxs" onclick="showToast('🎟️ New code generated: VIBE20')">+ Generate</button></div><table><thead><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    <tr><td class="fm2">WELCOME50</td><td>50% off first month</td><td class="fm2">4,284 / 5,000</td><td class="tsm">Mar 31, 2026</td><td><span class="badge bgn">Active</span></td><td><button class="btn bd bxs" onclick="showToast('⏹️ Code deactivated')">Deactivate</button></td></tr>
+    <tr><td class="fm2">CREATOR2026</td><td>3 months free (Creator Pro)</td><td class="fm2">842 / 1,000</td><td class="tsm">Feb 28, 2026</td><td><span class="badge by">Expiring</span></td><td><button class="btn bg bxs" onclick="showToast('📅 Expiry extended to Apr 30')">Extend</button></td></tr>
+    <tr><td class="fm2">ANNUALSAVE</td><td>2 months free (annual)</td><td class="fm2">12,482 / ∞</td><td class="tsm">Never</td><td><span class="badge bgn">Active</span></td><td><button class="btn bd bxs" onclick="showToast('⏹️ Code deactivated')">Deactivate</button></td></tr>
+  </tbody></table></div>
+</div>
+
+<!-- FEATURE FLAGS -->
+<div class="page" id="page-flags">
+  <div class="sh"><div><div class="sti">Feature Flags</div><div class="ssu">God Mode — toggle any feature instantly · Changes apply globally in &lt;30s</div></div><div class="live-t"><div class="ldot"></div>Live</div></div>
+  <div class="mb"><div style="display:flex;align-items:center;gap:14px"><span style="font-size:28px">⚠️</span><div><div style="font-weight:700;font-size:15px">Maintenance Mode is OFF</div><div class="t2 tsm">Platform fully operational · 4.2M concurrent users</div></div></div><button class="btn bd bsm" onclick="showToast('🔧 Maintenance mode ENABLED — users see banner','red')">Enable Maintenance Mode</button></div>
+  <div class="g2">
+    <div class="card"><div class="ch"><div class="ct">🎬 Content Features</div></div><div class="fl">
+      <div class="ff"><div class="ffi"><h4>🔴 Live Streaming</h4><p>Allow users to go live</p></div><label class="toggle"><input type="checkbox" checked onchange="showToast('🔴 Live streaming '+(this.checked?'enabled':'DISABLED globally'))"/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>💬 Comments System</h4><p>Enable/disable platform-wide</p></div><label class="toggle"><input type="checkbox" checked onchange="showToast('💬 Comments '+(this.checked?'enabled':'DISABLED globally'))"/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>📹 Video Uploads</h4><p>Allow new video submissions</p></div><label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'✅ Uploads re-enabled':'⛔ Uploads HALTED globally','red')"/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>🤖 AI Content Detection</h4><p>Flag AI-generated content</p></div><label class="toggle"><input type="checkbox" onchange="showToast('🤖 AI detection '+(this.checked?'ON':'off'))"/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>📥 Offline Downloads</h4><p>Premium user download feature</p></div><label class="toggle"><input type="checkbox" checked/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>🏪 Creator Merch Shelf</h4><p>In-app merchandise (Beta)</p></div><label class="toggle"><input type="checkbox"/><div class="ttr"></div><div class="tth"></div></label></div>
+    </div></div>
+    <div class="card"><div class="ch"><div class="ct">💰 Monetization & Ads</div></div><div class="fl">
+      <div class="ff"><div class="ffi"><h4>📢 Ad Serving</h4><p>Show ads to non-Premium users</p></div><label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'📢 Ads re-enabled':'📢 All ads PAUSED — ~$170K/hr impact','red')"/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>💸 Creator Revenue Share</h4><p>Creator ad revenue sharing</p></div><label class="toggle"><input type="checkbox" checked/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>💎 Premium Sign-ups</h4><p>Allow new Premium subscriptions</p></div><label class="toggle"><input type="checkbox" checked/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>🎟️ Discount Codes</h4><p>Accept promo codes at checkout</p></div><label class="toggle"><input type="checkbox" checked/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>🔔 Push Notifications</h4><p>Send mobile notifications</p></div><label class="toggle"><input type="checkbox" checked/><div class="ttr"></div><div class="tth"></div></label></div>
+      <div class="ff"><div class="ffi"><h4>🧪 A/B Testing Engine</h4><p>Feature experiment framework</p></div><label class="toggle"><input type="checkbox" checked/><div class="ttr"></div><div class="tth"></div></label></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="page" id="page-notif">
+  <div class="sh"><div><div class="sti">Push Notifications</div><div class="ssu">Global banners · Targeted pushes · Maintenance alerts</div></div></div>
+  <div class="g2 mb20">
+    <div class="card">
+      <div class="ch"><div class="ct">📣 Send Push Notification</div></div>
+      <div class="ig"><label class="il">Title</label><input class="input" id="ntitle" placeholder="e.g. 🔥 New feature just dropped!" oninput="updateNotifPreview()"/></div>
+      <div class="ig"><label class="il">Message</label><textarea class="input" id="nbody" placeholder="Notification body text..." oninput="updateNotifPreview()"></textarea></div>
+      <div class="ig"><label class="il">Target Audience</label><select class="input"><option>All Users (148.2M)</option><option>Premium Only (3.8M)</option><option>Creators Only (14.2M)</option><option>Inactive Users (30+ days)</option></select></div>
+      <div class="ig"><label class="il">Send Time</label><select class="input"><option>Immediately</option><option>Schedule for later</option><option>Optimal time (AI)</option></select></div>
+      <div style="display:flex;gap:10px"><button class="btn bg" style="flex:1">Preview</button><button class="btn bp" style="flex:1" onclick="showToast('📣 Push notification queued — 148.2M recipients')">Send Now</button></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">👁️ Live Preview</div></div>
+      <div class="np"><div class="ni2">▶</div><div><div style="font-weight:700;font-size:14px;margin-bottom:4px" id="np-title">🔥 New feature just dropped!</div><div style="font-size:13px;color:var(--text2)" id="np-body">Your notification body will appear here.</div><div class="tsm" style="color:var(--text3);margin-top:8px">VibeVideos · now</div></div></div>
+      <div class="ch" style="margin-top:20px;margin-bottom:10px"><div class="ct">📋 Recent Pushes</div></div>
+      <div class="sr"><span class="tsm">🎉 "2026 is your year — Vibe Daily"</span><span class="tsm t2">All · 12.4M opens</span></div>
+      <div class="sr"><span class="tsm">⚡ "Nova Cruz is live now!"</span><span class="tsm t2">Followers · 2.1M opens</span></div>
+      <div class="sr"><span class="tsm">💎 "48hr Premium deal — 50% off"</span><span class="tsm t2">Free users · 8.4M opens</span></div>
+      <div class="sr"><span class="tsm">🔥 "Top 10 videos this week"</span><span class="tsm t2">All · 6.2M opens</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- API -->
+<div class="page" id="page-api">
+  <div class="sh"><div><div class="sti">API & Integrations</div><div class="ssu">Third-party services · Key management · Webhooks</div></div><button class="btn bp bsm" onclick="showToast('🔌 New API key generated')">+ Generate Key</button></div>
+  <div class="g3 mb20">
+    <div class="kpi cy"><div class="kl">API Calls Today</div><div class="kv">24.6B</div><div class="ks">284K/sec peak</div></div>
+    <div class="kpi gr"><div class="kl">Uptime (30 days)</div><div class="kv">99.97%</div></div>
+    <div class="kpi ye"><div class="kl">Active API Keys</div><div class="kv">1,842</div></div>
+  </div>
+  <div class="card mb20"><div class="ch"><div class="ct">🔌 Active Integrations</div></div><div class="fl">
+    <div class="ff"><div class="ffi"><h4>💳 Stripe</h4><p>Subscriptions · Payouts · Refunds · live_sk_***4f2a</p></div><span class="badge bgn">Connected</span></div>
+    <div class="ff"><div class="ffi"><h4>💸 PayPal Payouts</h4><p>Creator international payments · merchant_***9912</p></div><span class="badge bgn">Connected</span></div>
+    <div class="ff"><div class="ffi"><h4>📧 SendGrid</h4><p>Transactional email · 2.4M sent this month</p></div><span class="badge bgn">Connected</span></div>
+    <div class="ff"><div class="ffi"><h4>🤖 AWS Rekognition</h4><p>AI content moderation · 98.7M videos scanned</p></div><span class="badge bgn">Connected</span></div>
+    <div class="ff"><div class="ffi"><h4>🌐 Cloudflare CDN</h4><p>US-East primary · 2.4Tbps capacity</p></div><span class="badge bgn">Connected</span></div>
+    <div class="ff"><div class="ffi"><h4>📊 Mixpanel Analytics</h4><p>User behavior · event pipeline</p></div><span class="badge by">Rate Limited</span></div>
+    <div class="ff"><div class="ffi"><h4>🔔 Firebase (Push)</h4><p>Mobile notifications · Android + iOS</p></div><span class="badge bgn">Connected</span></div>
+    <div class="ff"><div class="ffi"><h4>🎵 ContentID</h4><p>Copyright detection · 94.2% accuracy</p></div><span class="badge bgn">Connected</span></div>
+  </div></div>
+  <div class="card"><div class="ch"><div class="ct">🔑 API Keys</div></div>
+    <div class="ak"><div class="akn">Mobile (iOS)</div><div class="akv">vv_live_ios_k8hx••••••••••••••4f2a</div><button class="btn bg bxs">Reveal</button><button class="btn bd bxs" onclick="showToast('🔄 iOS key rotated')">Rotate</button></div>
+    <div class="ak"><div class="akn">Mobile (Android)</div><div class="akv">vv_live_and_9mx2••••••••••••••8b1c</div><button class="btn bg bxs">Reveal</button><button class="btn bd bxs" onclick="showToast('🔄 Android key rotated')">Rotate</button></div>
+    <div class="ak"><div class="akn">Admin Portal</div><div class="akv">vv_admin_portal_••••••••••••••a9d2</div><button class="btn bg bxs">Reveal</button><button class="btn bd bxs" onclick="showToast('🔄 Admin key rotated — re-login required','red')">Rotate</button></div>
+    <div class="ak"><div class="akn">Analytics Webhook</div><div class="akv">vv_whk_analytics_••••••••••••2e41</div><button class="btn bg bxs">Reveal</button><button class="btn bd bxs" onclick="showToast('🗑️ Webhook deleted')">Delete</button></div>
+  </div>
+</div>
+
+<!-- COST CALCULATOR -->
+<div class="page" id="page-cost">
+  <div class="sh"><div><div class="sti">Storage & Bandwidth Calculator</div><div class="ssu">Know exactly what "going viral" costs you per hour</div></div></div>
+  <div class="card mb20"><div class="ch"><div class="ct">⚙️ Monthly Platform Parameters</div></div>
+    <div class="cir">
+      <div><label class="il">Monthly Video Views (M)</label><input class="input" type="number" id="cv2" value="850" oninput="calcCost()"/></div>
+      <div><label class="il">Avg Video Length (min)</label><input class="input" type="number" id="cl" value="8" oninput="calcCost()"/></div>
+      <div><label class="il">Avg Bitrate (Mbps)</label><input class="input" type="number" id="cb" value="4" oninput="calcCost()"/></div>
+    </div>
+    <div class="cir">
+      <div><label class="il">Total Stored Videos (M)</label><input class="input" type="number" id="cs" value="1400" oninput="calcCost()"/></div>
+      <div><label class="il">Avg File Size (GB)</label><input class="input" type="number" id="cf" value="2.1" step="0.1" oninput="calcCost()"/></div>
+      <div><label class="il">CDN Cost per GB ($)</label><input class="input" type="number" id="cc" value="0.02" step="0.001" oninput="calcCost()"/></div>
+    </div>
+  </div>
+  <div class="g3 mb20">
+    <div class="cr"><div class="tsm t2 mb14">📡 Monthly CDN Cost</div><div class="ctot" id="oc1">$81.6M</div><div class="tsm t2 mt20" id="oc1d">204PB transferred</div></div>
+    <div class="cr"><div class="tsm t2 mb14">🗄️ Monthly Storage Cost</div><div class="ctot" id="oc2">$42.0M</div><div class="tsm t2 mt20" id="oc2d">2.94EB stored</div></div>
+    <div class="cr" style="border-color:rgba(255,51,133,.3)"><div class="tsm t2 mb14">💰 Total Infrastructure</div><div class="ctot" id="oc3">$123.6M</div><div class="tsm t2 mt20" id="oc3d">vs $9.4M revenue → -$114.2M</div></div>
+  </div>
+  <div class="card"><div class="ch"><div class="ct">🚨 Viral Video Cost Estimator</div><span class="tsm t2">Per-video economics</span></div>
+    <div class="g3">
+      <div><label class="il">Video Views (M)</label><input class="input" type="number" id="vv" value="24.7" step="0.1" oninput="calcViral()"/></div>
+      <div><label class="il">Video Duration (min)</label><input class="input" type="number" id="vl" value="24" oninput="calcViral()"/></div>
+      <div><label class="il">Monetized?</label><select class="input" id="vm" onchange="calcViral()"><option value="1">Yes — runs ads ($4 CPM)</option><option value="0">No ads</option></select></div>
+    </div>
+    <div class="g3 mt20">
+      <div class="cr"><div class="tsm t2 mb14">Cost to Serve</div><div class="ctot" style="font-size:28px" id="vc">$47,424</div></div>
+      <div class="cr"><div class="tsm t2 mb14">Ad Revenue</div><div class="ctot" style="font-size:28px" id="vr">$103,740</div></div>
+      <div class="cr"><div class="tsm t2 mb14">Net Profit / Loss</div><div class="ctot" style="font-size:28px" id="vn">+$56,316</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="page" id="page-cats">
+  <div class="sh"><div><div class="sti">Categories & Tags</div><div class="ssu">Platform taxonomy · Content discoverability</div></div><button class="btn bp bsm">+ Add Category</button></div>
+  <div class="card"><div class="tw"><table><thead><tr><th>Category</th><th>Videos</th><th>Daily Views</th><th>Top Creator</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    <tr><td>🎵 Music</td><td class="fm2">284M</td><td class="fm2">142M</td><td>Nova Cruz</td><td><span class="badge bgn">Active</span></td><td><button class="btn bg bxs">Edit</button></td></tr>
+    <tr><td>🎮 Gaming</td><td class="fm2">198M</td><td class="fm2">98M</td><td>PixelKing</td><td><span class="badge bgn">Active</span></td><td><button class="btn bg bxs">Edit</button></td></tr>
+    <tr><td>🧪 Education</td><td class="fm2">84M</td><td class="fm2">41M</td><td>ScienceNerd</td><td><span class="badge bgn">Active</span></td><td><button class="btn bg bxs">Edit</button></td></tr>
+    <tr><td>✈️ Travel</td><td class="fm2">64M</td><td class="fm2">28M</td><td>WanderFreely</td><td><span class="badge bgn">Active</span></td><td><button class="btn bg bxs">Edit</button></td></tr>
+    <tr><td>🍳 Food & Cooking</td><td class="fm2">52M</td><td class="fm2">22M</td><td>UmamiChef</td><td><span class="badge bgn">Active</span></td><td><button class="btn bg bxs">Edit</button></td></tr>
+    <tr><td>📰 News & Events</td><td class="fm2">41M</td><td class="fm2">84M</td><td>GlobalNews</td><td><span class="badge bgn">Active</span></td><td><button class="btn bg bxs">Edit</button></td></tr>
+    <tr><td>🃏 Comedy</td><td class="fm2">124M</td><td class="fm2">68M</td><td>FunnyPaws</td><td><span class="badge by">Under Review</span></td><td><div style="display:flex;gap:6px"><button class="btn bd bxs" onclick="showToast('⚠️ Comedy flagged for policy review','red')">Review</button></div></td></tr>
+    <tr><td>💪 Fitness</td><td class="fm2">38M</td><td class="fm2">18M</td><td>FitWithSam</td><td><span class="badge bgn">Active</span></td><td><button class="btn bg bxs">Edit</button></td></tr>
+  </tbody></table></div></div>
+</div>
+
+<!-- SYSTEM CONFIG -->
+<div class="page" id="page-sys">
+  <div class="sh"><div><div class="sti">System Configuration</div><div class="ssu">Platform-wide settings · Tread carefully</div></div></div>
+  <div class="g2 mb20">
+    <div class="card"><div class="ch"><div class="ct">📋 Upload Limits</div></div>
+      <div class="ig"><label class="il">Max File Size (Standard)</label><input class="input" value="10 GB"/></div>
+      <div class="ig"><label class="il">Max File Size (Creator Pro)</label><input class="input" value="256 GB"/></div>
+      <div class="ig"><label class="il">Max Duration (Standard)</label><input class="input" value="60 minutes"/></div>
+      <div class="ig"><label class="il">Max Concurrent Uploads</label><input class="input" type="number" value="3"/></div>
+      <button class="btn bp bsm" onclick="showToast('✅ Upload limits saved')">Save Limits</button>
+    </div>
+    <div class="card"><div class="ch"><div class="ct">🔧 Encoding Settings</div></div>
+      <div class="ig"><label class="il">Max Queue Size</label><input class="input" type="number" value="5000"/></div>
+      <div class="ig"><label class="il">Output Resolutions</label><input class="input" value="360p, 720p, 1080p, 1440p, 4K"/></div>
+      <div class="ig"><label class="il">HDR Support</label><select class="input"><option>Enabled (Creator Pro only)</option><option>All users</option><option>Disabled</option></select></div>
+      <div class="ig"><label class="il">Priority Queue (Premium)</label><select class="input"><option>Enabled — 2x faster</option><option>Disabled</option></select></div>
+      <button class="btn bp bsm" onclick="showToast('✅ Encoding settings saved')">Save Settings</button>
+    </div>
+  </div>
+  <div class="card" style="border-color:rgba(255,77,106,.3)">
+    <div class="ch"><div class="ct" style="color:var(--red)">💣 Danger Zone</div><span class="tsm t2">These actions affect all 148.2M users instantly</span></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="ff" style="background:rgba(255,77,106,.05);border-color:rgba(255,77,106,.2)"><div class="ffi"><h4>Purge All CDN Caches</h4><p>Forces re-fetch across all edge nodes. Users may experience 2-5min slowdown.</p></div><button class="btn bd bsm" onclick="showToast('🔄 CDN purge initiated across all nodes','red')">Purge Cache</button></div>
+      <div class="ff" style="background:rgba(255,77,106,.05);border-color:rgba(255,77,106,.2)"><div class="ffi"><h4>Force Global Re-Authentication</h4><p>Logs out all 148.2M active users. Use only during security incidents.</p></div><button class="btn bd bsm" onclick="showToast('🔐 All 148.2M sessions invalidated','red')">Force Re-Auth</button></div>
+      <div class="ff" style="background:rgba(255,77,106,.08);border-color:rgba(255,77,106,.4)"><div class="ffi"><h4>🚨 Emergency Platform Shutdown</h4><p>Activates maintenance mode instantly. All traffic redirected to status page.</p></div><button class="btn bd bsm" onclick="showToast('🔴 EMERGENCY SHUTDOWN INITIATED','red')">EMERGENCY SHUTDOWN</button></div>
+    </div>
+  </div>
+</div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- TOAST -->
+<div id="toast"><span id="ti">✅</span><span id="tm">Action completed</span></div>
+
+<script>
+// ── LOGIN ──────────────────────────────────────────────────────
+function doLogin(){
+  const e=document.getElementById('lem').value;
+  const p=document.getElementById('lep').value;
+  if(e==='admin@vibevideos.com'&&p==='admin123'){
+    const ls=document.getElementById('ls');
+    ls.style.transition='opacity .4s';ls.style.opacity='0';
+    setTimeout(()=>{ls.style.display='none';initCharts();startTicker();},400);
+  } else {
+    document.getElementById('le').style.display='block';
+  }
+}
+function logout(){
+  const ls=document.getElementById('ls');
+  ls.style.display='flex';ls.style.opacity='0';
+  setTimeout(()=>{ls.style.transition='opacity .3s';ls.style.opacity='1';},10);
+}
+document.getElementById('lep').addEventListener('keypress',e=>{if(e.key==='Enter')doLogin();});
+
+// ── NAVIGATION ────────────────────────────────────────────────
+const titles={
+  dash:['Dashboard','Platform Overview'],
+  anal:['Analytics & KPIs','Data-driven platform intelligence'],
+  rt:['Real-Time Monitor','Live platform pulse — updating every 2s'],
+  mod:['Moderation Queue','47 items requiring human review'],
+  vlib:['Video Library','1.4B total videos'],
+  dmca:['DMCA & Copyright','12 active takedown requests'],
+  cats:['Categories & Tags','Platform taxonomy'],
+  users:['User Management','148.2M total accounts'],
+  creat:['Creator Studio','Shadow session mode'],
+  roles:['Roles & Permissions','Access control governance'],
+  ads:['Ad Management','Inventory & placements'],
+  pay:['Creator Payouts','$142K pending disbursement'],
+  subs:['Subscription Tiers','Premium package management'],
+  flags:['Feature Flags','God Mode — global toggles'],
+  notif:['Push Notifications','Global messaging center'],
+  api:['API & Integrations','Third-party service management'],
+  cost:['Cost Calculator','Infrastructure economics'],
+  sys:['System Config','Platform-wide settings'],
+};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>{
+    const oc=n.getAttribute('onclick')||'';
+    if(oc.includes("'"+id+"'"))n.classList.add('active');
+  });
+  const t=titles[id]||['Admin',''];
+  document.getElementById('pt').innerHTML=t[0]+' <span id="ps">'+t[1]+'</span>';
+  if(id==='anal'&&!window._anal){window._anal=true;setTimeout(initAnalyticsCharts,100);}
+  if(id==='rt'&&!window._rt){window._rt=true;setTimeout(initRealtimeChart,100);}
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+let _tt;
+function showToast(msg,type='green'){
+  const t=document.getElementById('toast');
+  t.style.borderColor=type==='red'?'var(--red)':'var(--purple)';
+  document.getElementById('ti').textContent=type==='red'?'⚠️':'✅';
+  document.getElementById('tm').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(_tt);
+  _tt=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ── CHARTS ────────────────────────────────────────────────────
+const baseOpts={
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+    x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#5C5C7A',font:{family:'DM Mono',size:10}}},
+    y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#5C5C7A',font:{family:'DM Mono',size:10}}}
+  }
+};
+
+function initCharts(){
+  const days=Array.from({length:30},(_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-29+i);
+    return d.toLocaleDateString('en',{month:'short',day:'numeric'});
+  });
+  const views=days.map((_,i)=>Math.round(700+Math.random()*300+i*5));
+  const uploads=days.map(()=>Math.round(200+Math.random()*100));
+
+  new Chart(document.getElementById('cv'),{
+    type:'line',
+    data:{labels:days,datasets:[
+      {label:'Views (M)',data:views,borderColor:'#FF3385',backgroundColor:'rgba(255,51,133,.08)',fill:true,tension:.4,pointRadius:0,borderWidth:2},
+      {label:'Uploads (K)',data:uploads,borderColor:'#33A1FF',backgroundColor:'rgba(51,161,255,.06)',fill:true,tension:.4,pointRadius:0,borderWidth:2}
+    ]},
+    options:{...baseOpts,plugins:{legend:{display:true,labels:{color:'#9D9DB5',font:{family:'DM Mono',size:11},boxWidth:12}}}}
+  });
+
+  new Chart(document.getElementById('cr'),{
+    type:'doughnut',
+    data:{
+      labels:['Ad Revenue','Premium Subs','Creator Pro','Sponsored'],
+      datasets:[{data:[5100,4300,4200,800],backgroundColor:['#FF3385','#9B5DE5','#33A1FF','#FFB700'],borderWidth:0,hoverOffset:6}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'right',labels:{color:'#9D9DB5',font:{family:'DM Mono',size:11},boxWidth:12,padding:12}}}}
+  });
+}
+
+function initAnalyticsCharts(){
+  const months=['Aug','Sep','Oct','Nov','Dec','Jan','Feb'];
+  new Chart(document.getElementById('cau'),{
+    type:'bar',
+    data:{labels:months,datasets:[
+      {label:'DAU (M)',data:[28,30,32,36,38,40,42],backgroundColor:'rgba(255,51,133,.7)',borderRadius:6},
+      {label:'MAU (M)',data:[80,88,96,108,118,138,148],backgroundColor:'rgba(51,161,255,.5)',borderRadius:6}
+    ]},
+    options:{...baseOpts,plugins:{legend:{display:true,labels:{color:'#9D9DB5',font:{family:'DM Mono',size:11},boxWidth:12}}}}
+  });
+  new Chart(document.getElementById('cap'),{
+    type:'doughnut',
+    data:{labels:['Android','iOS','Web','Smart TV','Other'],datasets:[{data:[48,31,14,5,2],backgroundColor:['#00E5A0','#FF3385','#9B5DE5','#FFB700','#5C5C7A'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{color:'#9D9DB5',font:{family:'DM Mono',size:10},boxWidth:10}}}}
+  });
+  new Chart(document.getElementById('cac'),{
+    type:'bar',
+    data:{labels:['Music','Gaming','Comedy','Education','Travel','Food','Tech'],datasets:[{data:[142,98,68,41,28,22,18],backgroundColor:['#FF3385','#9B5DE5','#FFB700','#33A1FF','#00E5A0','#FF6B35','#C9B8FF'],borderRadius:6}]},
+    options:{...baseOpts,indexAxis:'y',plugins:{legend:{display:false}}}
+  });
+}
+
+let _rtChart,_rtData=Array(60).fill(0).map(()=>Math.round(4000+Math.random()*500));
+function initRealtimeChart(){
+  _rtChart=new Chart(document.getElementById('crt'),{
+    type:'line',
+    data:{
+      labels:Array(60).fill('').map((_,i)=>(60-i)+'s'),
+      datasets:[{data:_rtData,borderColor:'#00E5A0',backgroundColor:'rgba(0,229,160,.07)',fill:true,tension:.4,pointRadius:0,borderWidth:2}]
+    },
+    options:{...baseOpts,animation:{duration:300},plugins:{legend:{display:false}}}
+  });
+}
+
+// ── REAL-TIME TICKER ──────────────────────────────────────────
+function startTicker(){
+  setInterval(()=>{
+    if(_rtChart){
+      const v=Math.round(4000+Math.random()*800);
+      _rtData.push(v);_rtData.shift();
+      _rtChart.data.datasets[0].data=[..._rtData];
+      _rtChart.update('none');
+    }
+    const el=id=>document.getElementById(id);
+    if(el('rtu'))el('rtu').textContent=(4.1+Math.random()*.3).toFixed(1)+'M';
+    if(el('rtp'))el('rtp').textContent=(12.4+Math.random()*.8).toFixed(1)+'M';
+    if(el('rtu2'))el('rtu2').textContent=Math.round(800+Math.random()*100);
+    if(el('rta'))el('rta').textContent=Math.round(270+Math.random()*30)+'K';
+  },2000);
+}
+
+// ── COST CALCULATOR ───────────────────────────────────────────
+function calcCost(){
+  const views=parseFloat(document.getElementById('cv2').value)||0;
+  const len  =parseFloat(document.getElementById('cl').value)||0;
+  const brate=parseFloat(document.getElementById('cb').value)||0;
+  const stored=parseFloat(document.getElementById('cs').value)||0;
+  const fsize=parseFloat(document.getElementById('cf').value)||0;
+  const cdn  =parseFloat(document.getElementById('cc').value)||0;
+  const gbT=views*1e6*len*60*brate/8/1e9;
+  const cdnC=gbT*cdn;
+  const stoC=stored*1e6*fsize*0.023;
+  const tot=cdnC+stoC;
+  const fmtM=n=>'$'+(n/1e6).toFixed(1)+'M';
+  document.getElementById('oc1').textContent=fmtM(cdnC);
+  document.getElementById('oc1d').textContent=(gbT/1e3).toFixed(0)+'PB transferred';
+  document.getElementById('oc2').textContent=fmtM(stoC);
+  document.getElementById('oc2d').textContent=(stored*fsize/1e6).toFixed(2)+'EB stored';
+  document.getElementById('oc3').textContent=fmtM(tot);
+  const profit=9.4-tot/1e6;
+  document.getElementById('oc3d').textContent='vs $9.4M revenue → '+(profit>=0?'+':'')+'$'+profit.toFixed(1)+'M';
+}
+
+function calcViral(){
+  const views=parseFloat(document.getElementById('vv').value)||0;
+  const len  =parseFloat(document.getElementById('vl').value)||0;
+  const mon  =parseInt(document.getElementById('vm').value);
+  const gbS=views*1e6*len*60*4/8/1e9;
+  const cost=gbS*0.02;
+  const rev=mon?views*1e6*0.004:0;
+  const net=rev-cost;
+  const fmt=n=>'$'+Math.abs(n).toLocaleString('en',{maximumFractionDigits:0});
+  document.getElementById('vc').textContent=fmt(cost);
+  document.getElementById('vr').textContent=fmt(rev);
+  document.getElementById('vn').textContent=(net>=0?'+':'-')+fmt(net);
+  document.getElementById('vn').style.color=net>=0?'var(--green)':'var(--red)';
+}
+
+// ── NOTIFICATION PREVIEW ──────────────────────────────────────
+function updateNotifPreview(){
+  const t=document.getElementById('ntitle').value;
+  const b=document.getElementById('nbody').value;
+  document.getElementById('np-title').textContent=t||'🔥 New feature just dropped!';
+  document.getElementById('np-body').textContent=b||'Your notification body will appear here.';
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+calcCost();calcViral();
+</script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOES Vibe Videos</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind config for custom colors (MOVED HERE to ensure it runs AFTER the library is loaded) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'app-gold': '#D4AF37',
+                        'app-dark-bg': '#101010',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply custom gold and font configuration */
+        :root {
+            --app-gold: #D4AF37;
+            --app-dark-bg: #101010;
+        }
+
+        /* Subtle dark texture background to match the design's mood */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--app-dark-bg);
+            background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 80%),
+                              repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.2) 0, rgba(0, 0, 0, 0.2) 1px, transparent 1px, transparent 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: white; /* Default text color */
+        }
+        
+        /* Custom styles for the elegant title */
+        .title-serif {
+            font-family: 'Georgia', serif; 
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        /* Utility classes for the specific gold color */
+        .text-app-gold { color: var(--app-gold); }
+        .border-app-gold { border-color: var(--app-gold); }
+        .bg-app-gold { background-color: var(--app-gold); }
+        .placeholder-app-gold::placeholder { color: rgba(212, 175, 55, 0.6); }
+
+        /* Video card styles */
+        .video-card {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--app-gold);
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Input focus styles */
+        .clo-input:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            outline: none;
+        }
+        
+        /* Decorative corner element (top-left) */
+        .corner-deco-tl {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px; /* Adjust size as needed */
+            height: 30px;
+            border-top: 3px solid var(--app-gold);
+            border-left: 3px solid var(--app-gold);
+            border-radius: 5px 0 0 0;
+        }
+        /* Decorative corner element (top-right) */
+        .corner-deco-tr {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px; 
+            height: 30px;
+            border-top: 3px solid var(--app-gold);
+            border-right: 3px solid var(--app-gold);
+            border-radius: 0 5px 0 0;
+        }
+        /* Decorative corner element (bottom-left) */
+        .corner-deco-bl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px; 
+            height: 30px;
+            border-bottom: 3px solid var(--app-gold);
+            border-left: 3px solid var(--app-gold);
+            border-radius: 0 0 0 5px;
+        }
+        /* Decorative corner element (bottom-right) */
+        .corner-deco-br {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px; 
+            height: 30px;
+            border-bottom: 3px solid var(--app-gold);
+            border-right: 3px solid var(--app-gold);
+            border-radius: 0 0 5px 0;
+        }
+        /* A more intricate decorative border for the video thumbnails */
+        .video-thumbnail-border {
+            position: relative;
+            border: 1px solid var(--app-gold);
+            padding: 10px; /* Adjust padding to control the border's offset from the inner content */
+            background-color: rgba(0,0,0,0.2); /* Darker background for the empty video area */
+        }
+        .video-thumbnail-border::before,
+        .video-thumbnail-border::after {
+            content: '';
+            position: absolute;
+            width: 20px; /* Size of the small corner lines */
+            height: 20px;
+            border-color: var(--app-gold);
+            border-style: solid;
+        }
+        .video-thumbnail-border::before {
+            top: -1px; left: -1px; /* Adjust to sit right on the main border */
+            border-width: 2px 0 0 2px;
+            border-radius: 4px 0 0 0;
+        }
+        .video-thumbnail-border::after {
+            top: -1px; right: -1px;
+            border-width: 2px 2px 0 0;
+            border-radius: 0 4px 0 0;
+        }
+        .video-thumbnail-border-bl::before,
+        .video-thumbnail-border-br::before {
+             content: '';
+             position: absolute;
+             width: 20px;
+             height: 20px;
+             border-color: var(--app-gold);
+             border-style: solid;
+        }
+        .video-thumbnail-border-bl::before {
+            bottom: -1px; left: -1px;
+            border-width: 0 0 2px 2px;
+            border-radius: 0 0 0 4px;
+        }
+        .video-thumbnail-border-br::before {
+            bottom: -1px; right: -1px;
+            border-width: 0 2px 2px 0;
+            border-radius: 0 0 4px 0;
+        }
+
+        /* Specific styles for the video placeholder area */
+        .video-placeholder {
+            height: 120px; /* Fixed height for video preview */
+            background-color: rgba(212, 175, 55, 0.1); /* Lighter gold tint for placeholder */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .video-placeholder:hover {
+            background-color: rgba(212, 175, 55, 0.2);
+        }
+        .video-placeholder .play-icon {
+            color: var(--app-gold);
+            font-size: 3rem;
+            opacity: 0.8;
+        }
+        
+        /* Styling for the decorative gold border around the comment input */
+        .comment-input-wrapper {
+            position: relative;
+            padding: 2px; /* acts as the border thickness */
+            background: linear-gradient(to right, var(--app-gold), var(--app-gold)); /* Gold background for the border */
+            border-radius: 0.5rem; /* Matches input rounded corners */
+        }
+        .comment-input-wrapper input {
+            background-color: var(--app-dark-bg); /* Dark background for the input itself */
+            color: white;
+            padding-right: 3rem; /* Space for the send icon */
+            border: none; /* Remove default input border */
+        }
+        .comment-input-wrapper .send-icon-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--app-gold);
+            cursor: pointer;
+        }
+
+        /* Ensure main content is scrollable below fixed header/above fixed navbar */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto; /* Enables scrolling for this section */
+            padding-bottom: 6rem; /* Space for the fixed bottom nav */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        /* Toast Container for messages */
+        .toast-container {
+            bottom: calc(4rem + 1rem); /* 4rem for navbar height + 1rem margin */
+        }
+    </style>
+</head>
+<body class="selection:bg-app-gold selection:text-app-dark-bg">
+    <!-- Header -->
+    <header class="sticky top-0 z-10 p-4 bg-app-dark-bg/90 backdrop-blur-sm border-b border-app-gold/20 text-center">
+        <h1 class="title-serif text-3xl text-app-gold">Vibe Videos</h1>
+    </header>
+
+    <!-- Main Content Area (Scrollable) -->
+    <main class="main-content">
+        <div class="max-w-md mx-auto p-4 space-y-6">
+
+            <!-- Example Video Card 1 -->
+            <div class="video-card p-4 rounded-xl relative">
+                <div class="video-thumbnail-border relative mb-3">
+                    <div class="video-placeholder rounded flex items-center justify-center">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                     <div class="video-thumbnail-border-bl relative"></div>
+                     <div class="video-thumbnail-border-br relative"></div>
+                </div>
+                <div class="flex items-center text-sm text-gray-400">
+                    <span class="mr-4"><i class="far fa-heart mr-1"></i> 1.2K</span>
+                    <span class="mr-4"><i class="far fa-comment-dots mr-1"></i> 345</span>
+                    <span class="mr-4">59</span>
+                    <span class="text-app-gold ml-auto cursor-pointer"><i class="fas fa-plus mr-1"></i> Subscribe</span>
+                </div>
+            </div>
+
+            <!-- Example Video Card 2 -->
+            <div class="video-card p-4 rounded-xl relative">
+                <div class="video-thumbnail-border relative mb-3">
+                    <div class="video-placeholder rounded flex items-center justify-center">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                     <div class="video-thumbnail-border-bl relative"></div>
+                     <div class="video-thumbnail-border-br relative"></div>
+                </div>
+                <div class="flex items-center text-sm text-gray-400">
+                    <span class="mr-4"><i class="far fa-heart mr-1"></i> 876</span>
+                    <span class="mr-4"><i class="far fa-comment-dots mr-1"></i> 123</span>
+                    <span class="mr-4">21</span>
+                    <span class="text-app-gold ml-auto cursor-pointer"><i class="fas fa-plus mr-1"></i> Subscribe</span>
+                </div>
+            </div>
+
+            <!-- Example Video Card 3 -->
+            <div class="video-card p-4 rounded-xl relative">
+                <div class="video-thumbnail-border relative mb-3">
+                    <div class="video-placeholder rounded flex items-center justify-center">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                     <div class="video-thumbnail-border-bl relative"></div>
+                     <div class="video-thumbnail-border-br relative"></div>
+                </div>
+                <div class="flex items-center text-sm text-gray-400">
+                    <span class="mr-4"><i class="far fa-heart mr-1"></i> 2.1K</span>
+                    <span class="mr-4"><i class="far fa-comment-dots mr-1"></i> 567</span>
+                    <span class="mr-4">88</span>
+                    <span class="text-app-gold ml-auto cursor-pointer"><i class="fas fa-plus mr-1"></i> Subscribe</span>
+                </div>
+            </div>
+
+            <!-- Example Video Card 4 -->
+            <div class="video-card p-4 rounded-xl relative">
+                <div class="video-thumbnail-border relative mb-3">
+                    <div class="video-placeholder rounded flex items-center justify-center">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                     <div class="video-thumbnail-border-bl relative"></div>
+                     <div class="video-thumbnail-border-br relative"></div>
+                </div>
+                <div class="flex items-center text-sm text-gray-400">
+                    <span class="mr-4"><i class="far fa-heart mr-1"></i> 998</span>
+                    <span class="mr-4"><i class="far fa-comment-dots mr-1"></i> 256</span>
+                    <span class="mr-4">34</span>
+                    <span class="text-app-gold ml-auto cursor-pointer"><i class="fas fa-plus mr-1"></i> Subscribe</span>
+                </div>
+            </div>
+
+            <!-- Additional Video Card for scrolling demo -->
+            <div class="video-card p-4 rounded-xl relative">
+                <div class="video-thumbnail-border relative mb-3">
+                    <div class="video-placeholder rounded flex items-center justify-center">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                     <div class="video-thumbnail-border-bl relative"></div>
+                     <div class="video-thumbnail-border-br relative"></div>
+                </div>
+                <div class="flex items-center text-sm text-gray-400">
+                    <span class="mr-4"><i class="far fa-heart mr-1"></i> 1.5K</span>
+                    <span class="mr-4"><i class="far fa-comment-dots mr-1"></i> 401</span>
+                    <span class="mr-4">72</span>
+                    <span class="text-app-gold ml-auto cursor-pointer"><i class="fas fa-plus mr-1"></i> Subscribe</span>
+                </div>
+            </div>
+
+             <!-- Additional Video Card for scrolling demo -->
+            <div class="video-card p-4 rounded-xl relative">
+                <div class="video-thumbnail-border relative mb-3">
+                    <div class="video-placeholder rounded flex items-center justify-center">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                     <div class="video-thumbnail-border-bl relative"></div>
+                     <div class="video-thumbnail-border-br relative"></div>
+                </div>
+                <div class="flex items-center text-sm text-gray-400">
+                    <span class="mr-4"><i class="far fa-heart mr-1"></i> 1.5K</span>
+                    <span class="mr-4"><i class="far fa-comment-dots mr-1"></i> 401</span>
+                    <span class="mr-4">72</span>
+                    <span class="text-app-gold ml-auto cursor-pointer"><i class="fas fa-plus mr-1"></i> Subscribe</span>
+                </div>
+            </div>
+
+            <!-- Add a Comment Section -->
+            <div class="mb-4">
+                <div class="comment-input-wrapper flex items-center rounded-lg overflow-hidden mb-2">
+                    <input type="text" placeholder="Add a comment..." class="w-full p-3 text-white placeholder-app-gold bg-transparent focus:outline-none" />
+                    <button class="send-icon-btn p-2 text-xl">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <button class="w-full py-3 rounded-lg border-2 border-app-gold text-app-gold font-semibold tracking-wide transition duration-200 hover:bg-app-gold/20">
+                    Share to Contacts
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-black/70 backdrop-blur-sm border-t border-app-gold/20 shadow-2xl z-40">
+        <div class="flex justify-around items-center h-16 max-w-lg mx-auto">
+            <!-- Home -->
+            <a href="./home.html" id="nav-home" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-home"></i>
+            </a>
+            <!-- Search -->
+            <a href="#" id="nav-search" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-search"></i>
+            </a>
+            <!-- Profile (User Circle) -->
+            <a href="#" id="nav-profile" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-user-circle"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Toast Container (for messages like "Coming Soon") -->
+    <div class="toast-container fixed bottom-20 right-5 z-50 space-y-2"></div>
+
+    <script>
+        /**
+         * Simple Toast/Notification Box utility function.
+         * @param {string} message The message to display to the user.
+         * @param {string} type 'gold' for success/info, 'error' for errors.
+         */
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container');
+            if (!toastContainer) {
+                console.error("Toast container not found.");
+                return;
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `p-3 rounded-lg shadow-xl text-sm transition-opacity duration-300`;
+            
+            if (type === 'gold') {
+                toast.classList.add('bg-[#D4AF37]', 'text-[#101010]');
+            } else if (type === 'error') {
+                toast.classList.add('bg-red-600', 'text-white');
+            } else {
+                toast.classList.add('bg-gray-700', 'text-white');
+            }
+
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Placeholder for video play action
+            document.querySelectorAll('.video-placeholder').forEach(placeholder => {
+                placeholder.addEventListener('click', () => {
+                    showToast("Playing video... (simulated)", 'gold');
+                });
+            });
+
+            // Placeholder for "Add a comment" send button
+            document.querySelector('.send-icon-btn').addEventListener('click', () => {
+                const commentInput = document.querySelector('.comment-input-wrapper input');
+                if (commentInput.value.trim() !== "") {
+                    showToast("Comment sent!", 'gold');
+                    commentInput.value = ""; // Clear input
+                } else {
+                    showToast("Please enter a comment.", 'info');
+                }
+            });
+
+            // Placeholder for "Share to Contacts" button
+            document.querySelector('.mb-4 > button').addEventListener('click', () => {
+                showToast("Sharing to contacts... (simulated)", 'gold');
+            });
+
+            // Navigation Bar Click Handlers
+            const navSearch = document.getElementById('nav-search');
+            const navProfile = document.getElementById('nav-profile');
+
+            navSearch.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Search is coming soon!", 'info');
+            });
+
+            navProfile.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Profile settings are coming soon!", 'info');
+            });
+
+            // Home button now links back to home.html
+            document.getElementById('nav-home').addEventListener('click', (e) => {
+                // The anchor tag already handles navigation, but you can add a toast here too if desired.
+                // showToast("Going back to Home...", 'info');
+            });
+        });
+
+        // --- Tailwind Configuration (Must run before the DOM loads) ---
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                'app-gold': '#D4AF37',
+                'app-dark-bg': '#101010',
+            },
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+            }
+        }
+    }
+}
+
+// --- Application Logic (Runs after the DOM is fully loaded) ---
+document.addEventListener('DOMContentLoaded', () => {
+    /**
+     * Simple Toast/Notification Box utility function.
+     * @param {string} message The message to display to the user.
+     * @param {string} type 'gold' for success/info, 'error' for errors.
+     */
+    function showToast(message, type = 'info') {
+        const toastContainer = document.querySelector('.toast-container');
+        if (!toastContainer) {
+            console.error("Toast container not found.");
+            return;
+        }
+
+        const toast = document.createElement('div');
+        toast.className = `p-3 rounded-lg shadow-xl text-sm transition-opacity duration-300`;
+        
+        if (type === 'gold') {
+            toast.classList.add('bg-[#D4AF37]', 'text-[#101010]');
+        } else if (type === 'error') {
+            toast.classList.add('bg-red-600', 'text-white');
+        } else {
+            toast.classList.add('bg-gray-700', 'text-white');
+        }
+
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        // Hide and remove the toast after 3 seconds
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // 1. Placeholder for video play action
+    document.querySelectorAll('.video-placeholder').forEach(placeholder => {
+        placeholder.addEventListener('click', () => {
+            // *** UPDATED: Redirect to the new video player page ***
+            window.location.href = './video_player.html';
+        });
+    });
+
+    // 2. Placeholder for "Add a comment" send button
+    document.querySelector('.send-icon-btn').addEventListener('click', () => {
+        const commentInput = document.querySelector('.comment-input-wrapper input');
+        if (commentInput.value.trim() !== "") {
+            showToast("Comment sent!", 'gold');
+            commentInput.value = ""; // Clear input
+        } else {
+            showToast("Please enter a comment.", 'info');
+        }
+    });
+
+    // 3. Placeholder for "Share to Contacts" button
+    document.querySelector('.mb-4 > button').addEventListener('click', () => {
+        showToast("Sharing to contacts... (simulated)", 'gold');
+    });
+
+    // 4. Navigation Bar Click Handlers (Search and Profile are placeholders)
+    const navSearch = document.getElementById('nav-search');
+    const navProfile = document.getElementById('nav-profile');
+    const navHome = document.getElementById('nav-home');
+
+    navSearch.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast("Search is coming soon!", 'info');
+    });
+
+    navProfile.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast("Profile settings are coming soon!", 'info');
+    });
+
+    // The Home link handles navigation back to home.html
+    navHome.addEventListener('click', (e) => {
+        // You could add a toast here, but usually, a link just navigates.
+    });
+});
+
+    </script>
+</body>
+</html>

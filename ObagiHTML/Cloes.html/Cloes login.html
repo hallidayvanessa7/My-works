@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Login</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJdZ6M2rXgSgQdklv4D2R+vSADmBv0U1jP/nUf1H99P2z3K3y5Qj9sK4L1O0w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Define a custom gold color and dark background for consistency */
+        .gold-text { color: #C8A850; } /* A muted, elegant gold */
+        .gold-border { border-color: #C8A850; }
+        .bg-dark-pattern {
+            /* Mimic the subtle dark pattern background from the image */
+            background-color: #1a1a1a;
+            background-image: radial-gradient(circle at 50% 50%, rgba(200, 168, 80, 0.02) 1%, transparent 10%),
+                              radial-gradient(circle at 0% 100%, rgba(200, 168, 80, 0.01) 1%, transparent 10%),
+                              radial-gradient(circle at 100% 0%, rgba(200, 168, 80, 0.01) 1%, transparent 10%);
+        }
+        /* Style for the custom message box */
+        #message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            display: none;
+            color: white;
+            background-color: #C8A850;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'clo-black': '#121212',
+                        'clo-gold': '#C8A850',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-pattern min-h-screen flex items-center justify-center font-sans p-4">
+
+    <!-- Custom Message Box for notifications (instead of alert) -->
+    <div id="message-box"></div>
+
+    <!-- Main Container (simulating the phone screen) -->
+    <div class="w-full max-w-sm p-8 bg-clo-black rounded-3xl shadow-2xl shadow-black/50 border border-clo-gold/20 flex flex-col justify-between" style="min-height: 80vh;">
+        
+        <!-- Header and Logo -->
+        <header class="text-center mt-8">
+            <h1 class="text-6xl font-bold uppercase gold-text tracking-widest" style="font-family: serif;">CLOES</h1>
+            <p class="text-clo-gold text-lg mt-1 tracking-wider opacity-90">Connect & Share</p>
+            <p class="text-clo-gold text-lg mt-1 tracking-wider opacity-90">Case Cloesed</p>
+        </header>
+
+        <!-- Login Form -->
+        <main class="flex-grow flex flex-col justify-center gap-6 mt-10 mb-10">
+            <form id="login-form" class="space-y-6">
+                
+                <!-- Username Input -->
+                <div>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Username" 
+                        required 
+                        class="w-full px-5 py-3 bg-clo-black text-white placeholder-clo-gold/70 border-2 gold-border rounded-full focus:outline-none focus:ring-1 focus:ring-clo-gold transition duration-200 shadow-lg shadow-black/30"
+                    >
+                </div>
+
+                <!-- Password Input -->
+                <div>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Password" 
+                        required 
+                        class="w-full px-5 py-3 bg-clo-black text-white placeholder-clo-gold/70 border-2 gold-border rounded-full focus:outline-none focus:ring-1 focus:ring-clo-gold transition duration-200 shadow-lg shadow-black/30"
+                    >
+                </div>
+
+                <!-- Log In Button -->
+                <a href="Cloes Home.html"> <button 
+                    type="submit" 
+                    class="w-full py-3 mt-8 bg-clo-gold text-clo-black font-semibold rounded-full uppercase tracking-wider shadow-xl shadow-clo-gold/30 hover:bg-clo-gold/90 transition duration-300"
+                >
+                    Log In
+                </button> </a>
+            </form>
+
+            <!-- Links -->
+            <div class="text-center space-y-2 mt-4">
+                <a href="#" class="gold-text text-sm opacity-80 hover:opacity-100 transition duration-200 block">Forgot Password?</a>
+                <a href="#" class="gold-text text-sm opacity-80 hover:opacity-100 transition duration-200 block">Sign Up</a>
+            </div>
+
+            <!-- Social Login Icons -->
+            <div class="flex justify-center space-x-6 mt-10">
+                <button aria-label="Login with Facebook" class="text-2xl gold-text hover:text-white transition duration-200">
+                    <i class="fab fa-facebook-f"></i>
+                </button>
+                <button aria-label="Login with Twitter" class="text-2xl gold-text hover:text-white transition duration-200">
+                    <i class="fab fa-twitter"></i>
+                </button>
+                <button aria-label="Login with Google" class="text-2xl gold-text hover:text-white transition duration-200">
+                    <i class="fab fa-google"></i>
+                </button>
+                 <button aria-label="Login with instagram" class="text-2xl gold-text hover:text-white transition duration-200">
+                    <i class="fab fa-instagram"></i>
+                </button>
+                 <button aria-label="Login with fa-telecom" class="text-2xl gold-text hover:text-white transition duration-200">
+                    <i class="fab fa-telecom"></i>
+                </button>
+            </div>
+        </main>
+        
+        <!-- Bottom Navigation Bar (Placeholder) -->
+        <nav class="flex justify-around py-3 border-t border-clo-gold/30 mt-auto">
+            <a href="#" class="text-clo-gold/70 hover:text-clo-gold transition duration-200 text-2xl">
+                <i class="fas fa-home"></i>
+            </a>
+            <a href="#" class="text-clo-gold/70 hover:text-clo-gold transition duration-200 text-2xl">
+                <i class="fas fa-search"></i>
+            </a>
+            <a href="#" class="text-clo-gold hover:text-white transition duration-200 text-2xl">
+                <i class="fas fa-user-square"></i>
+            </a>
+        </nav>
+        
+    </div>
+
+    <script>
+        // Function to display a custom message (replacing alert())
+        function showMessage(message) {
+            const msgBox = document.getElementById('message-box');
+            msgBox.textContent = message;
+            msgBox.style.display = 'block';
+            
+            // Hide the message after 3 seconds
+            setTimeout(() => {
+                msgBox.style.display = 'none';
+            }, 3000);
+        }
+
+        // Handle form submission
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // For demonstration, i'll just show a success message
+            const username = document.getElementById('username').value;
+            showMessage(`Attempting login for user: ${username}...`);
+            
+            // In a real application, i would send this data to a server
+            
+            // Clear the form (optional)
+            // document.getElementById('login-form').reset();
+        });
+        
+        // Handle social login buttons
+        document.querySelectorAll('.fab').forEach(button => {
+            button.closest('button').addEventListener('click', function(event) {
+                event.preventDefault();
+                const service = this.getAttribute('aria-label').replace('Login with ', '');
+                showMessage(`Redirecting to ${service} for authentication...`);
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+<body>
+    <h1>Cloes Sign-In Page</h1>
+    <script src="script.js"></script> 
+    <!-- The script tag is usually placed before the closing </body> tag -->
+</body>
+</html>

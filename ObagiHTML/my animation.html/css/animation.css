@@ -1,0 +1,34 @@
+/* Basic Reset and Global Styles*/
+body{
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: black;
+    background-image: url(image/mine.png);
+    overflow-x: hidden;
+}
+
+    .portfolio-container{
+        width: 100vw;
+        height: 100vh;
+        background-size: cover;
+        background-position:center ;
+        background-attachment: fixed;
+            /* optional:parallax effect can be added here with JavaScript*/
+    }
+
+    .section{
+        position: absolute;
+        &.character-design {
+            top: 25%;
+            left: 10%;
+        }
+
+       &.animation {
+        top: 30%;
+        right: 15%;
+        }
+
+        h2{
+            text-shadow: green;
+        }
+    }

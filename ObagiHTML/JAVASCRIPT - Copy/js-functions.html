@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <button onclick="firstFunction()">Click me</button> -->
+    <input type="email" onkeyup="login()" placeholder="Enter your email" id="mail"><br><br>
+    <input type="password" onkeyup="login()" placeholder="******" id="pass"><br><br>
+    <button onclick="login()">Login</button>
+    <p id="lamb" ></p>
+</body>
+<script>
+    function login(){
+    // get user input
+    var userEmail = document.getElementById('mail').value;
+    var userPass = document.getElementById('pass').value;
+    // console.log(userEmail, userPass)
+    document.getElementById('lamb').innerHTML = "Your email is " + userEmail +" and your password is " + userPass
+    }
+    // function firstFunction(){
+    //     var name = 'Jess'
+    //     console.log(name)
+    // }
+    // firstFunction()
+</script>
+</html>

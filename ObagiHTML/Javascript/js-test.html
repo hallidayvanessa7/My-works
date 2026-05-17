@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="lamb"></p>
+    <center>
+        <input type="email" placeholder="email" id="mail"> 
+        <br><br>
+        <input type="password" placeholder="******" id="pass">
+        <br><br>
+        <button onclick="signupFunction()">SignUp</button>
+    </center>
+</body>
+
+<script>
+    var email = []
+    var password = []
+
+    function signupFunction(){
+         var email = document.getElementById('mail').value;
+         
+         var pass = document.getElementById('pass').value;
+    }
+
+    // add to arrays
+    password.push(email)
+    password.push(pass)   
+    console.log(password, email)
+
+</script>
+</html>

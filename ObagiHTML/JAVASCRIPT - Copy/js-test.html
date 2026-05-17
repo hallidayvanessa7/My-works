@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input, button{
+            font-size: 19px;
+        }
+        input{
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <h1>Sign Up</h2>
+    <input type="text" id="em"><br><br>
+    <input type="password" id="pass"><br><br>
+    <button onclick="append()">Sign Up</button><br><br>
+
+    <br><br><br><hr><br><br><br>
+    <h1>Login</h1>
+    <input type="email" id="em_"> <br><br>
+    <input type="password" id="pass_"><br><br>
+    <button onclick="check()">Login</button>
+    </center>
+</body>
+<script>
+    var emails = []
+    var passwords = []
+
+    function append(){
+        var email = document.getElementById('em').value
+        var password = document.getElementById('pass').value
+        passwords.push(password)
+        emails.push(email)
+        console.log(passwords,emails)
+    }
+
+    function check(){
+        var email_ = document.getElementById('em_').value
+        var password_ = document.getElementById('pass_').value
+        for(var i = 0; i < emails.length; i++)
+        if(emails[i] == email_ && passwords[i] == password_){
+            console.log("Login successful")
+            break;
+        }
+        else{
+            console.log("Wrong Login details")
+        }
+    }
+</script>
+</html>

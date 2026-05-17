@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Quantum Flux</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Font */
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Inter:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Deep, dark cosmic/cyber background */
+            background: linear-gradient(135deg, #0a0a0a, #1a083a, #0d0014);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        /* Calculator Shell */
+        #calculator {
+            border: 2px solid #00f2fe; /* Neon Cyan Border */
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.4); /* Stronger outer glow */
+            background-color: #0d0014;
+            transform: skewX(-5deg); /* Unique, aggressive slant */
+        }
+        
+        /* Display Area (High-Contrast Cyber) */
+        .cyber-display {
+            background-color: #03010b;
+            border: 1px solid #ff00ff; /* Neon Magenta accent */
+            box-shadow: 0 0 15px #ff00ff, inset 0 0 5px #ff00ff;
+            font-family: 'Major Mono Display', monospace; /* Monospace for retro tech feel */
+        }
+        
+        .history-text {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .result-text {
+            color: #00f2fe; /* Neon Cyan main color */
+            text-shadow: 0 0 5px #00f2fe;
+        }
+
+        /* Base Button Style (Cyber Glow) */
+        .cyber-btn {
+            background-color: #1a1a2e; /* Dark purple/black */
+            color: #ff00ff; /* Neon Magenta text */
+            transition: all 0.15s ease;
+            font-family: 'Major Mono Display', monospace;
+            border: 1px solid #ff00ff;
+            box-shadow: 0 0 5px #ff00ff; /* Subtle glow */
+            transform: skewX(5deg); /* Counter-skew to align text */
+        }
+
+        /* Button Active/Press State */
+        .cyber-btn:active {
+            background-color: #00f2fe; /* Intense Cyan flash */
+            color: #1a1a2e;
+            box-shadow: 0 0 20px #00f2fe, 0 0 5px #ff00ff;
+            transform: skewX(5deg) scale(0.95);
+        }
+        
+        /* Operator Buttons */
+        .operator-btn {
+            background-color: #4b0082; /* Deep Indigo for operators */
+            color: #00f2fe; /* Neon Cyan text */
+            border: 1px solid #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+        .operator-btn:active {
+            background-color: #00f2fe;
+            color: #1a1a2e;
+        }
+
+        /* Equals Button (High-Energy Pink) */
+        .equals-btn {
+            background-color: #ff00ff;
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border: 2px solid #fff;
+            box-shadow: 0 0 25px #ff00ff;
+            transform: skewX(5deg);
+        }
+        .equals-btn:active {
+            background-color: #fff;
+            box-shadow: 0 0 5px #fff;
+        }
+
+        /* Clear/Functionality Buttons (Yellow/Green accents) */
+        .clear-btn, .mode-btn {
+            background-color: #2e2e2e;
+            color: #f7ff00; /* Neon Yellow */
+            border: 1px solid #f7ff00;
+            box-shadow: 0 0 10px rgba(247, 255, 0, 0.4);
+        }
+        .clear-btn:active, .mode-btn:active {
+            background-color: #f7ff00;
+            color: #1a1a2e;
+        }
+
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <!-- Calculator Container -->
+    <div id="calculator" class="w-full max-w-sm p-4 rounded-xl">
+
+        <!-- Display Area (Cyber High-Contrast) -->
+        <div class="cyber-display rounded-lg p-4 mb-4 h-32 flex flex-col justify-end items-end overflow-hidden">
+            <div id="history" class="history-text text-sm h-6 overflow-hidden">0</div>
+            <div id="result" class="result-text text-4xl font-light h-16 w-full text-right leading-tight break-all">0</div>
+        </div>
+
+        <!-- Keypad Area (5x5 Grid) -->
+        <div id="keypad" class="grid grid-cols-5 gap-3">
+            <!-- Row 1: Mode, Scientific & Clear -->
+            <button id="mode-toggle" class="mode-btn font-bold p-3 rounded-md" data-action="modeToggle">RAD</button>
+            <button class="cyber-btn p-3 rounded-md" data-value="(">(</button>
+            <button class="cyber-btn p-3 rounded-md" data-value=")">)</button>
+            <button class="clear-btn text-lg font-bold p-3 rounded-md" data-action="clear">C</button>
+            <button class="operator-btn p-3 rounded-md font-bold" data-value="^">^</button>
+
+            <!-- Row 2: Trig & Numbers -->
+            <button class="cyber-btn p-3 rounded-md" data-value="sin(">sin</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="7">7</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="8">8</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="9">9</button>
+            <button class="operator-btn p-3 rounded-md font-bold" data-value="/">÷</button>
+
+            <!-- Row 3: Trig & Numbers -->
+            <button class="cyber-btn p-3 rounded-md" data-value="cos(">cos</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="4">4</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="5">5</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="6">6</button>
+            <button class="operator-btn p-3 rounded-md font-bold" data-value="*">×</button>
+
+            <!-- Row 4: Trig & Numbers -->
+            <button class="cyber-btn p-3 rounded-md" data-value="tan(">tan</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="1">1</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="2">2</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="3">3</button>
+            <button class="operator-btn p-3 rounded-md font-bold" data-value="-">-</button>
+
+            <!-- Row 5: Constants & Zero/Decimal/Equals -->
+            <button class="cyber-btn p-3 rounded-md" data-value="Math.PI">π</button>
+            <button class="cyber-btn text-xl font-bold p-3 rounded-md" data-value="0">0</button>
+            <button class="cyber-btn p-3 rounded-md" data-value=".">.</button>
+            <button class="operator-btn p-3 rounded-md font-bold" data-value="+">+</button>
+            <button class="equals-btn p-3 rounded-md" data-action="calculate">=</button>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            // --- DOM Elements ---
+            const resultDisplay = document.getElementById('result');
+            const historyDisplay = document.getElementById('history');
+            const keypad = document.getElementById('keypad');
+            const modeToggle = document.getElementById('mode-toggle');
+
+            // --- State ---
+            let currentInput = '0';
+            let history = '';
+            let isResult = false; // Flag to check if the last operation was '='
+            let isDegrees = false; // False = Radians (Default), True = Degrees
+
+            // --- Utility Functions ---
+
+            /**
+             * Toggles between Radian and Degree modes for trigonometric calculations.
+             */
+            function toggleMode() {
+                isDegrees = !isDegrees;
+                modeToggle.textContent = isDegrees ? 'DEG' : 'RAD';
+                // Update button style to reflect active mode visually
+                if (isDegrees) {
+                    modeToggle.classList.add('bg-green-500', 'text-black');
+                    modeToggle.classList.remove('bg-yellow-700', 'text-yellow-300');
+                } else {
+                    modeToggle.classList.add('bg-yellow-700', 'text-yellow-300');
+                    modeToggle.classList.remove('bg-green-500', 'text-black');
+                }
+            }
+
+
+            /**
+             * Cleans up the expression string for safe evaluation and handles scientific functions,
+             * including Radian/Degree conversion and Exponentiation.
+             * @param {string} expression The raw input string.
+             * @returns {string} The expression ready for eval().
+             */
+            function formatExpression(expression) {
+                let formatted = expression;
+
+                // 1. Handle Exponentiation (using JS ** operator)
+                formatted = formatted.replace(/\^/g, '**');
+                
+                // 2. Replace '×' with '*' and '÷' with '/'
+                formatted = formatted.replace(/×/g, '*').replace(/÷/g, '/');
+
+                // 3. Handle implied multiplication (e.g., 2(5) -> 2*(5) or 2π -> 2*Math.PI)
+                formatted = formatted.replace(/(\d+)(Math\.(E|PI))/g, '$1*$2');
+                formatted = formatted.replace(/(\d+)\(/g, '$1*('); 
+
+                // 4. Handle Trigonometric functions with Radian/Degree conversion
+                // Standard Math replacements for functions
+                formatted = formatted.replace(/sin\(/g, 'Math.sin(');
+                formatted = formatted.replace(/cos\(/g, 'Math.cos(');
+                formatted = formatted.replace(/tan\(/g, 'Math.tan(');
+                
+                // If in Degree mode, we wrap the argument of Math.sin/cos/tan with conversion logic.
+                // Note: This relies on simple expression structure. More complex nesting would require a full parser.
+                if (isDegrees) {
+                    // Regex to find Math.func(ARGUMENT) and wrap ARGUMENT with conversion
+                    // Uses a non-greedy match for the argument (.*?)
+                    formatted = formatted.replace(/Math\.(sin|cos|tan)\((.*?)\)/g, (match, func, arg) => {
+                        return `Math.${func}((${arg}) * (Math.PI / 180))`;
+                    });
+                }
+                
+                // 5. Ensure proper closing parenthesis for functions and constants
+                // If the input ends with an open parenthesis from a function call, add a closing one.
+                if (formatted.endsWith('(')) {
+                    formatted += '1)'; // Append something simple to avoid syntax error if incomplete
+                }
+                
+
+                return formatted;
+            }
+
+            /**
+             * Updates the display elements.
+             */
+            function updateDisplay() {
+                resultDisplay.textContent = currentInput || '0';
+                historyDisplay.textContent = history || '0';
+            }
+
+            /**
+             * Resets the calculator state.
+             */
+            function clear() {
+                currentInput = '0';
+                history = '';
+                isResult = false;
+                updateDisplay();
+            }
+
+            /**
+             * Tries to evaluate the expression.
+             */
+            function calculate() {
+                try {
+                    if (currentInput === '' || currentInput === '0') return;
+
+                    history = currentInput;
+                    const expression = formatExpression(currentInput);
+
+                    // Use Function constructor for evaluation, which is safer than direct eval()
+                    const finalResult = new Function('return ' + expression)();
+                    
+                    if (isNaN(finalResult) || !isFinite(finalResult)) {
+                        throw new Error('Invalid Input');
+                    }
+
+                    // Handle rounding for long decimals and conversion to string
+                    currentInput = parseFloat(finalResult.toFixed(10)).toString();
+                    isResult = true;
+
+                } catch (error) {
+                    currentInput = 'SYNTAX ERROR';
+                    history = '';
+                    isResult = true;
+                    console.error("Calculation Error:", error.message);
+                }
+                updateDisplay();
+            }
+
+            /**
+             * Handles number, operator, and scientific function input.
+             * @param {string} value The button's data-value.
+             */
+            function handleValueInput(value) {
+                if (currentInput === 'SYNTAX ERROR') {
+                    clear();
+                }
+
+                if (isResult) {
+                    // Start new calculation after a result
+                    // If the new value is a number or constant, overwrite the result. 
+                    // If it's an operator, continue with the result as the first operand.
+                    const isOperator = '+-*/^'.includes(value) || value.includes('(') || value.includes('Math.');
+                    currentInput = isOperator ? currentInput + value : value;
+                    isResult = false;
+                } else if (currentInput === '0' && value !== '.' && !value.includes('Math.')) {
+                    // Replace initial '0' unless we are typing a decimal or a constant
+                    currentInput = value;
+                } else {
+                    // Append value
+                    currentInput += value;
+                }
+
+                // Clean up initial zero if necessary
+                if (currentInput.startsWith('0') && currentInput.length > 1 && !currentInput.startsWith('0.')) {
+                    currentInput = currentInput.slice(1);
+                }
+
+                updateDisplay();
+            }
+
+
+            /**
+             * Main click handler for the keypad.
+             * @param {Event} e The click event.
+             */
+            function handleClick(e) {
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const value = button.getAttribute('data-value');
+                const action = button.getAttribute('data-action');
+
+                if (value) {
+                    handleValueInput(value);
+                } else if (action === 'clear') {
+                    clear();
+                } else if (action === 'calculate') {
+                    calculate();
+                } else if (action === 'modeToggle') {
+                    toggleMode();
+                }
+            }
+
+            // --- Initialization ---
+            keypad.addEventListener('click', handleClick);
+            
+            // Set initial state of the mode toggle button
+            modeToggle.classList.add('bg-yellow-700', 'text-yellow-300');
+
+
+            // Initial display setup
+            clear();
+        })();
+    </script>
+</body>
+</html>

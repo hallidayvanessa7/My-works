@@ -1,0 +1,79 @@
+/* 1. Typography */
+.h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
+.h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.h3 { font-size: 1.75rem; font-weight: 600; line-height: 1.3; }
+.h4 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+.text { font-size: 1rem; line-height: 1.5; }
+.textSmall { font-size: 0.875rem; }
+.textMuted { color: #6c757d; }
+.textBold { font-weight: bold; }
+.textCenter { text-align: center; }
+
+/* 2. Buttons */
+.btn { padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; border: 1px solid transparent; transition: 0.2s; }
+.btnPrimary { background: #007bff; color: white; }
+.btnSecondary { background: #6c757d; color: white; }
+.btnDanger { background: #dc3545; color: white; }
+.btnOutline { background: transparent; border: 1px solid #007bff; color: #007bff; }
+.btn:hover:not(:disabled) { opacity: 0.8; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 3. Links & Navigation */
+.link { color: #007bff; text-decoration: none; }
+.linkMuted { color: #6c757d; text-decoration: none; }
+.navLink { padding: 0.5rem; display: block; }
+.navitem { list-style: none; }
+.activeLink { font-weight: bold; color: #000; }
+
+/* 4. Cards */
+.card { border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+.cardHeader { padding: 1rem; border-bottom: 1px solid #ddd; }
+.cardBody { padding: 1rem; }
+.cardFooter { padding: 1rem; border-top: 1px solid #ddd; }
+.cardShadow { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.cardOutlined { border: 2px solid #333; }
+
+/* 5. Forms */
+.input { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
+.inputError { border-color: #dc3545; }
+.inputSuccess { border-color: #28a745; }
+.label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+.formGroup { margin-bottom: 1rem; }
+.errorText { color: #dc3545; font-size: 0.85rem; }
+
+/* 6. Lists */
+.list { padding-left: 1rem; }
+.listitem { margin-bottom: 0.5rem; }
+.listinline { display: flex; gap: 1rem; list-style: none; }
+.listUnstyled { list-style: none; padding: 0; }
+
+/* 7. Layout Utilities */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.containerSmall { max-width: 600px; margin: 0 auto; }
+.flex { display: flex; }
+.flexColumn { flex-direction: column; }
+.flexCenter { display: flex; justify-content: center; align-items: center; }
+.spaceBetween { justify-content: space-between; }
+.mt1 { margin-top: 0.5rem; } .mt2 { margin-top: 1.5rem; }
+.mb1 { margin-bottom: 0.5rem; } .mb2 { margin-bottom: 1.5rem; }
+.p1 { padding: 0.5rem; } .p2 { padding: 1.5rem; }
+
+/* 8. Badges & 9. Alerts */
+.badge { padding: 0.25rem 0.5rem; border-radius: 99px; font-size: 0.75rem; }
+.badgePrimary { background: #007bff; color: white; }
+.badgeSuccess { background: #28a745; color: white; }
+.badgeWarning { background: #ffc107; color: #000; }
+.alert { padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
+.alertSuccess { background: #d4edda; color: #155724; }
+.alertError { background: #f8d7da; color: #721c24; }
+.alertWarning { background: #fff3cd; color: #856404; }
+
+/* 10. Media & 11. Tables */
+.logo { height: 40px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; }
+.imageResponsive { max-width: 100%; height: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.tableHead { font-weight: bold; border-bottom: 2px solid #dee2e6; }
+.tableRow { border-bottom: 1px solid #dee2e6; }
+.tableCell { padding: 0.75rem; }

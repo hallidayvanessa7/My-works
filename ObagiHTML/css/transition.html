@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Transition in css</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            .box1{
+                width: 200px;
+                height: 200px;
+                background: rgb(95, 233, 3);
+                transition-duration: 3000ms;
+                transition-delay: 2000ms; 
+                transition-property: background,border-radius;
+
+                /* transition:3000ms all ease; */
+            }
+
+            .box1:hover{
+                background: chocolate;
+                border-radius: 50%;
+            }
+
+            .box2{
+                width: 200px;
+                height: 200px;
+                background: cornflowerblue;
+                gap: 7px;
+                transition-duration: 3000ms;
+                transition-property: all;
+                transition-timing-function: ease-in;
+            }
+
+            .box2:hover{
+                background: crimson;
+                border-radius: 70%;
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <div class="box1"></div>
+        <div class="box2"></div>
+    </body>
+</html>

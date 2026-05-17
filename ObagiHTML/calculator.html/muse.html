@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MUSE – Flip by Flip Drawing Tool</title>
+
+<style>
+/* ---------- GLOBAL ---------- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #111;
+  transition: 0.3s;
+}
+
+.dark {
+  background: #121212;
+  color: #eee;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* ---------- TOP BAR ---------- */
+#topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #6200ee;
+  color: white;
+}
+
+#moreBtn {
+  font-size: 22px;
+  background: none;
+  color: white;
+}
+
+/* ---------- CANVAS ---------- */
+#canvasContainer {
+  display: flex;
+  justify-content: center;
+  background: #ddd;
+}
+
+canvas {
+  background: white;
+  touch-action: none;
+}
+
+/* ---------- CONTROLS ---------- */
+#controls {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- FRAME BAR ---------- */
+#frames {
+  display: flex;
+  gap: 5px;
+  padding: 6px;
+  overflow-x: auto;
+  background: #ccc;
+}
+
+.frame {
+  min-width: 40px;
+  padding: 6px;
+  background: white;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.active {
+  background: gold;
+}
+
+/* ---------- MORE MENU ---------- */
+#menu {
+  position: fixed;
+  top: 60px;
+  right: 10px;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  display: none;
+  width: 220px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.dark #menu {
+  background: #222;
+}
+
+#menu button {
+  width: 100%;
+  margin-bottom: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div id="topBar">
+  <strong>MUSE</strong>
+  <button id="moreBtn">⋮</button>
+</div>
+
+<!-- CANVAS -->
+<div id="canvasContainer">
+  <canvas id="canvas" width="900" height="450"></canvas>
+</div>
+
+<!-- CONTROLS -->
+<div id="controls">
+  <button onclick="play()">▶ Play</button>
+  <button onclick="stop()">■ Stop</button>
+
+  🎨 <input type="color" id="colorPicker">
+  ✏ <input type="range" min="1" max="30" value="5" id="sizePicker">
+
+  <button onclick="eraser()">Eraser</button>
+</div>
+
+<!-- FRAMES -->
+<div id="frames"></div>
+
+<!-- MORE MENU -->
+<div id="menu">
+  <button onclick="newProject()">New Project</button>
+  <button onclick="addFrame()">Add Frame</button>
+  <button onclick="seeAllFrames()">See All Frames</button>
+  <button onclick="insertImage()">Insert Image</button>
+  <button onclick="addSound()">Add Sound</button>
+  <button onclick="aiTween()">AI Tween</button>
+  <button onclick="toggleTheme()">Light / Dark Mode</button>
+  <button onclick="exportProject()">Export</button>
+  <button onclick="alert('Tutorial coming soon')">Tutorial</button>
+  <button onclick="alert('Community coming soon')">Draw Community</button>
+  <button onclick="alert('MUSE v1.0')">About</button>
+</div>
+
+<script>
+/* ---------- CANVAS SETUP ---------- */
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+let frames = [];
+let currentFrame = 0;
+let playing = false;
+let penColor = "#000";
+let penSize = 5;
+let erasing = false;
+
+/* ---------- INITIAL FRAME ---------- */
+frames.push(null);
+renderFrames();
+
+/* ---------- DRAWING ---------- */
+canvas.addEventListener("pointerdown", e => {
+  drawing = true;
+  ctx.beginPath();
+  ctx.moveTo(e.offsetX, e.offsetY);
+});
+
+canvas.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  ctx.strokeStyle = erasing ? "white" : penColor;
+  ctx.lineWidth = penSize;
+  ctx.lineCap = "round";
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+});
+
+canvas.addEventListener("pointerup", () => {
+  drawing = false;
+  saveFrame();
+});
+
+/* ---------- FRAME FUNCTIONS ---------- */
+function saveFrame() {
+  frames[currentFrame] = ctx.getImageData(0,0,canvas.width,canvas.height);
+}
+
+function loadFrame(i) {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (frames[i]) ctx.putImageData(frames[i],0,0);
+  currentFrame = i;
+  renderFrames();
+}
+
+function addFrame() {
+  saveFrame();
+  frames.push(null);
+  loadFrame(frames.length - 1);
+}
+
+function renderFrames() {
+  const container = document.getElementById("frames");
+  container.innerHTML = "";
+  frames.forEach((_,i)=>{
+    const f = document.createElement("div");
+    f.className = "frame " + (i===currentFrame?"active":"");
+    f.innerText = i+1;
+    f.onclick = ()=>loadFrame(i);
+    container.appendChild(f);
+  });
+}
+
+/* ---------- PLAYBACK ---------- */
+function play() {
+  playing = true;
+  let i = 0;
+  const interval = setInterval(()=>{
+    if(!playing) return clearInterval(interval);
+    loadFrame(i % frames.length);
+    i++;
+  },150);
+}
+
+function stop() {
+  playing = false;
+}
+
+/* ---------- TOOLS ---------- */
+document.getElementById("colorPicker").onchange = e => {
+  penColor = e.target.value;
+  erasing = false;
+};
+
+document.getElementById("sizePicker").oninput = e => {
+  penSize = e.target.value;
+};
+
+function eraser() {
+  erasing = true;
+}
+
+/* ---------- MENU ---------- */
+document.getElementById("moreBtn").onclick = ()=>{
+  const m = document.getElementById("menu");
+  m.style.display = m.style.display==="block"?"none":"block";
+};
+
+/* ---------- FEATURES ---------- */
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+function exportProject() {
+  const link = document.createElement("a");
+  link.download = "muse-frame.png";
+  link.href = canvas.toDataURL();
+  link.click();
+}
+
+function insertImage() {
+  alert("Insert image feature stub");
+}
+
+function addSound() {
+  alert("Sound feature stub");
+}
+
+function aiTween() {
+  alert("AI Tween feature stub");
+}
+
+function newProject() {
+  if(confirm("Create new project?")) {
+    frames = [null];
+    loadFrame(0);
+  }
+}
+
+function seeAllFrames() {
+  alert("Frames: " + frames.length);
+}
+</script>
+
+</body>
+</html>

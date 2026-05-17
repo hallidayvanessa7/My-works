@@ -1,0 +1,31 @@
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes pulse-light {
+    /* Creates the pulsing box shadow effect around the album art */
+    0%, 100% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.7); }
+    50% { box-shadow: 0 0 0 8px rgba(167, 139, 250, 0); }
+}
+
+.vinyl-spin {
+    /* Applies the spin animation to the border ring */
+    animation: spin 10s linear infinite;
+}
+
+.pulsing-effect {
+    /* Applies the pulsing shadow to the album art image */
+    animation: pulse-light 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Hide scrollbar for a cleaner look across different browsers */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+

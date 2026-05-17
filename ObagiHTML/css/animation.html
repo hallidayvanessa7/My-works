@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Animation in css</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            .box{
+                height: 200px;
+                width: 200px;
+                background: brown;
+                animation-name:slide;
+                animation-duration: 4000ms;
+                animation-timing-function:3;
+                animation-iteration-count: 3;
+
+                /* animation-timing-function:infinite; */
+                /* animation-delay: ; */
+                /* animation-direction: ; */
+            }
+
+            @keyframes slide{
+                from{
+                    transform: translate(0);
+                }
+                to{
+                    transform: translate(100px);
+                    background: chartreuse;
+                }
+
+                30%{
+                    background: cyan;
+                }
+
+                50%{
+                    background: black;
+                    /* border-radius: 300px; */
+                }
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <div class="box"></div>
+    </body>
+</html>

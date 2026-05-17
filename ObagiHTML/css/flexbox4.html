@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Flexbox in html</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            .child{
+                width: 200px;
+                height: 200px;
+                background: rgb(240, 145, 3);
+                color: rgb(250, 0, 0);
+                /* align-content:center: */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .parent-container{
+                display: flex;
+                gap: 10px;
+
+                height: 500px;
+                border: 10px solid dimgray;
+            }
+
+            .child2{
+                border: 10px darkgreen;
+                align-self: flex-end;
+            }
+        </style>
+    </head>
+
+<body>
+    <div class="parent-container">
+        <section class="child child1">1.code</section>
+        <section class="child child2">2.eat</section>
+        <section class="child child3">3.learn</section>
+        <section class="child child4">4.sleep</section>
+        <section class="child child4">5.repeat</section>
+    </div>
+</body>
+</html>
+
+
+<!-- .parent-container{ -->
+<!-- display: flex; -->
+<!-- gap: 7px; -->
+<!-- } -->
+
+    <!-- <div class="parent-container"> -->
+    <!-- <div class="child">0</div> -->
+    <!-- <section class="child">1</section> -->
+    <!-- <section class="child">2</section> -->
+    <!-- <section class="child">3</section> -->
+    <!-- <section class="child">4</section> -->

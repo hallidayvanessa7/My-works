@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<p id="ans"></p>
+</body>
+<script>
+    var numbers = ""
+    for(var i = 1; i < 51; i++){
+    if(i % 2 == 0){
+       numbers += '<p style = "color: red; border: 1px solid red; width: 50px; text-align: center; padding: 10px; float: left">' + i +'<p> 
+    }
+       else{
+           numbers += '<p style = "color: blue; border: 1px solid red; width: 50px; text-align: center; padding: 10px; float: left">' + i +'<p> 
+        }
+    document.getElementById('ans').innerHTML = numbers
+    }
+</script>
+</html>

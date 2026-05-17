@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Transform in css</title>
+
+        <style>
+            div{
+                width: 200px;
+                height: 200px;
+                margin: 50px auto;
+            }
+
+            .box1{
+            background: rgb(3, 218, 247);
+            transition: 3000ms all ease;
+        }
+        
+        .box1:hover{
+                transform: rotate(360deg);
+             /* transform: skew(45deg); */
+            }
+
+            .box2{
+                background: orchid;
+                transition: 3000ms all ease;
+            }
+
+            .box2:hover{
+                transform: scale(2);
+                background: slateblue;
+            }
+
+            .box3{
+                background: peru;
+                transition: 3000ms all ease;
+            }
+
+            .box3:hover{
+                transform: scale(0.5);
+                background: sienna;
+            }
+
+            .box4{
+                background: red;
+                /* transition: 3000ms all ease; */
+            }
+
+            .box4:hover{
+                transform: scaleX(2);
+                /* background: teal; */
+                background: teal;
+            }
+
+            .box5{
+                background: tomato;
+                transition: 5000ms all ease;
+            }
+
+            .box5:hover{
+                transform: scaleY(2);
+            }
+
+            .box6{
+                background: violet;
+                transition: 3000ms all ease;
+            }
+
+            .box6:hover{
+                transform: translate(100px);
+                /* transform: translate(-100px); */
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <!-- 
+            rotate
+            scale
+            translate
+            skew
+         -->
+
+         <div class="box1"></div>
+         <div class="box2"></div>
+         <div class="box3"></div>
+         <div class="box4"></div>
+         <div class="box5"></div>
+         <div class="box6"></div>
+    </body>
+</html>

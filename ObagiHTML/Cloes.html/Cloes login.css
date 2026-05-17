@@ -1,0 +1,37 @@
+/* Define a custom gold color and dark background for consistency */
+.gold-text { color: #C8A850; } /* A muted, elegant gold */
+.gold-border { border-color: #C8A850; }
+.bg-dark-pattern {
+    /* Mimic the subtle dark pattern background from the image */
+    background-color: #1a1a1a;
+    background-image: radial-gradient(circle at 50% 50%, rgba(200, 168, 80, 0.02) 1%, transparent 10%),
+                      radial-gradient(circle at 0% 100%, rgba(200, 168, 80, 0.01) 1%, transparent 10%),
+                      radial-gradient(circle at 100% 0%, rgba(200, 168, 80, 0.01) 1%, transparent 10%);
+}
+/* Style for the custom message box */
+#message-box {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    display: none;
+    color: white;
+    background-color: #C8A850;
+}
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                'clo-black': '#121212',
+                'clo-gold': '#C8A850',
+            },
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+            }
+        }
+    }
+}

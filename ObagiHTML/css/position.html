@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Position in css</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            .parent{
+                border: 5px solid brown;
+            }
+
+            .child{
+                width: 200px;
+                height: 100px;
+            }
+
+            .box1{
+                background: rgb(250, 33, 4);
+                color: rgb(10, 10, 10);
+                position: relatve;
+                /* top: 50px; */
+                bottom: 50px;
+                position: static;
+            }
+
+            .box2{
+                background:rgb(236, 240, 2);
+                color: rgb(15, 15, 15);
+                /* position: fixed; */
+            }
+
+            .box3{
+                background: rgb(99, 245, 2);
+                /* position: absolute; */
+                /* bottom: 50px; */
+            }
+
+            .box4{
+                background: blueviolet;
+            }
+        </style>
+    </head>
+
+    <body>
+        <!--
+            static
+            relative
+            absolute
+            fixed
+            sticky
+        -->
+
+        <div class="parent">
+            <div class="child box1">red means stop</div>
+            <div class="child box2">yellow means ready</div>
+            <div class="child box3">green means go</div>
+        </div>
+
+        <div class="child box4">or just park</div>
+    </body>
+</html>

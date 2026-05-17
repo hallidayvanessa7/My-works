@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*
+{
+    margin: 70;
+    padding: 70;
+    font-family: "Poppins", Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+nav
+{
+    display: -ms-grid;
+    align-items: center;
+    justify-content:space-around;
+    padding-top: 70px;
+    padding-left: 70%;
+    padding-right: 70%;
+}
+
+.portfolio
+{
+    background: rgb(228, 217, 223);
+    background-size:cover;
+    background-position:end;
+   
+}
+
+.logo
+{
+    color: rgb(241, 3, 3);
+    font-size: 40px;
+}
+
+span
+{
+    color: rgb(250, 248, 248);
+}
+
+nav:hover
+{
+    color: rgb(245, 245, 241);
+    border-bottom: 3px solid black;
+}
+
+.logo:hover
+{
+    color: rgb(187, 67, 67);
+}
+nav span:hover
+{
+    color: white;
+}
+
+nav ul li
+{
+    list-style-type: upper-alpha;
+    display:-moz-groupbox;
+    padding: 40px 40px;
+}
+
+nav ul li a
+{
+    color: white;
+    text-decoration: dotted;
+    font-weight: bold;
+}
+
+nav ul li a:hover
+{
+    color: black;
+    transition: 40s;
+    text-decoration: underline;
+}
+
+.home
+{
+    display: -webkit-inline-flex;
+    width: 100%;
+    min-height: 100vh;
+    background: rgb(4, 236, 217);
+    align-items: center;
+    gap: 10em;
+    padding:  40px 14% 0;
+}
+
+.home-content h3
+{
+    font-size: 50px;
+    line-height: 1.2;
+    color: black;
+}
+
+.home-content h1
+{
+    font-size: 62px;
+    line-height: 1.2;
+    color: black;
+}
+
+h3:hover
+{
+    color: black;
+    transition: .0.9s;
+    text-decoration: wavy;
+}
+
+h1:hover
+{
+    color: orangered;
+    transition: .0.9s;
+    text-decoration: wavy;
+}
+
+.img-box img
+{
+    border-radius: 50%;
+    width: 500px;
+}
+
+.about
+{
+    display: flex;
+    background: rgb(252, 4, 190);
+    align-items: center;
+    font-size: 30px;
+    padding: 12% 8%;
+    gap: 10em;
+}
+
+.about-img img
+{
+    position: relative;
+    width: 500px;
+    box-shadow: 0 0 55px rgb(15, 15, 15),
+                0 0 55px rgb(15, 15, 15);
+    border-radius: 50%;
+}
+
+.about-content{
+    color: white;
+}
+
+content h2
+{
+    text-align:right;
+    font-size: 42px;
+    color: white;
+}
+
+
+content p
+{
+    text-align: right;
+    font-size: 62px;
+    color: white;
+}
+
+
+
+.contact
+{
+    display: flexbox;
+    background: rgb(236, 229, 229);
+    justify-content: end;
+    align-items: flex-end;
+    font-size: 180px;
+    padding: 10% 10%;
+    gap: 70em;
+    
+}

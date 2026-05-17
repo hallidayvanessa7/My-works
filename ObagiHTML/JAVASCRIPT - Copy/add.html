@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <textarea id="firstn"></textarea>
+    <button onclick="add()">Add</button>
+    <textarea id="secondn"></textarea>
+    <p id="ans"></p>
+</body>
+<script>
+    function add(){
+    var firstNo = Number(document.getElementById('firstn').value)
+    
+    var secondNo = Number(document.getElementById('secondn').value)
+    var answer = firstNo + secondNo
+    
+    document.getElementById('ans').innerHTML = ("Sum = " + answer)
+}
+</script>
+</html>

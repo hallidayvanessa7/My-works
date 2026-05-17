@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        .red{
+            color: red;
+        }
+        .blue{
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <p id="p" class="">Welcome</p>
+    <button onclick="document.getElementById('p').className = 'red' ">click me</button>
+
+    <h1>New Word</h1>
+</body>
+<script src="script.js"></script>
+<script type="text/javascript">
+    // changing element content
+    // document.getElementById('p').innerHTML = 'New Day'
+    
+    // changing element attribute
+    // document.getElementById('p').className = 'blue'
+    //4 ways to display content in js
+    console.log('Testing JS 1,2')
+    document.write('Testing JS on the document')
+    window.alert('Testing JS as a pop up')
+    document.getElementById('p').innerHTML='Testing JS innerHTML'
+</script>
+</html>

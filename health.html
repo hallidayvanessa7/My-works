@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenFocus App</title>
+    <style>
+        :root {
+            /* Colors from your brief */
+            --mesh-bg: radial-gradient(at 0% 0%, #E0C3FC 0%, #FBEDFF 50%, #ffffff 100%);
+            --cta-gradient: linear-gradient(135deg, #FF3385, #33A1FF);
+            --glass-white: rgba(255, 255, 255, 0.45);
+            --text-dark: #2D3436;
+            --text-grey: #636E72;
+            --lime-green: #32CD32;
+            
+            /* Neumorphic Shadows */
+            --neu-upper: #ffffff;
+            --neu-lower: #D1D9E6;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--mesh-bg);
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        /* --- Main Glass Container --- */
+        .glass-card {
+            width: 380px;
+            height: 700px;
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- Header --- */
+        header h1 {
+            color: var(--text-dark);
+            margin: 10px 0 5px 0;
+            font-size: 28px;
+        }
+        .subtext {
+            color: var(--text-grey);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* --- Sidebar / Floating Menu --- */
+        .sidebar {
+            position: absolute;
+            left: -80px;
+            top: 20%;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px 10px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: #ccc;
+            border-radius: 50%;
+            margin-bottom: 5px;
+            position: relative;
+        }
+        .status-dot {
+            position: absolute;
+            bottom: 2px;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--lime-green);
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .nav-btn {
+            background: var(--glass-white);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 3px 3px 6px var(--neu-lower);
+        }
+
+        /* --- Neumorphic Tasks --- */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .task-item {
+            background: #F3F4F7;
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            /* Extruded Neumorphism */
+            box-shadow: 7px 7px 15px var(--neu-lower), 
+                       -7px -7px 15px var(--neu-upper);
+        }
+
+        .task-item:active {
+            /* Pressed Neumorphism */
+            box-shadow: inset 5px 5px 10px var(--neu-lower), 
+                        inset -5px -5px 10px var(--neu-upper);
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red-dot { background: #FF6B6B; }
+        .green-dot { background: #51E2C2; }
+
+        /* --- Timer & CTA --- */
+        .timer-section {
+            margin-top: auto;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .timer-val {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+        .cta-btn {
+            background: var(--cta-gradient);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 51, 133, 0.3);
+        }
+
+        /* --- Swatches --- */
+        .swatch-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* --- POPUP OVERLAY --- */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-align: center;
+            animation: popScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popScale {
+            from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <aside class="sidebar">
+            <div class="avatar"><span class="status-dot"></span></div>
+            <button class="nav-btn" onclick="showPopup('Notes')">Notes</button>
+            <button class="nav-btn" onclick="showPopup('To-Do')">To-Do</button>
+            <button class="nav-btn" onclick="showPopup('Timer')">Timer</button>
+        </aside>
+
+        <header>
+            <h1>Good Morning</h1>
+            <p class="subtext">You have 4 tasks for today.</p>
+        </header>
+
+        <div class="task-list">
+            <div class="task-item" onclick="showPopup('Design Review')">
+                <div class="dot red-dot"></div>
+                <span>Design Review</span>
+            </div>
+            <div class="task-item" onclick="showPopup('Client Call')">
+                <div class="dot green-dot"></div>
+                <span>Call Client</span>
+            </div>
+        </div>
+
+        <div class="timer-section">
+            <div class="timer-val">25:00</div>
+            <button class="cta-btn" onclick="showPopup('Focus Mode')">Start Focus</button>
+        </div>
+
+        <div class="swatch-bar">
+            <div class="swatch" style="background: #FF4D4D;" onclick="showPopup('Red')"></div>
+            <div class="swatch" style="background: #FFD93D;" onclick="showPopup('Yellow')"></div>
+            <div class="swatch" style="background: #6BCB77;" onclick="showPopup('Green')"></div>
+            <div class="swatch" style="background: #4D96FF;" onclick="showPopup('Blue')"></div>
+            <div class="swatch" style="background: #9B59B6;" onclick="showPopup('Purple')"></div>
+            <div class="swatch" style="background: #FF3385;" onclick="showPopup('Pink')"></div>
+        </div>
+    </div>
+
+    <div id="overlay" onclick="closePopup()"></div>
+    <div id="popup">
+        <h2 id="popup-text">HOW YOU DOING?</h2>
+        <p id="popup-subtext"></p>
+        <button class="cta-btn" style="padding: 10px 20px; font-size: 14px; margin-top: 10px;" onclick="closePopup()">Close</button>
+    </div>
+
+    <script>
+        function showPopup(name) {
+            const popup = document.getElementById('popup');
+            const overlay = document.getElementById('overlay');
+            const subtext = document.getElementById('popup-subtext');
+            
+            subtext.innerText = "You just clicked the " + name + " button.";
+            popup.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

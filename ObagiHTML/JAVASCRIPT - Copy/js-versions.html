@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" class="input">
+    <button onclick="get()">Display</button>
+    <input type="text" class="input">
+   <p class="n">Office</p>
+   <p class="n">Logic</p>
+   <p class="n">S.Q.L</p>
+   <p class="n">Python</p>
+   <p class="n">Java</p>
+   <p class="n">JavaScript</p>
+   <button id = "btn">View</button>
+</body>
+<script>
+    view = () => {
+        let inp = document.getElementsByClassName('n')
+        for (var i = 0; i < inp.length; i++){
+            console.log(inp[i].innerHTML)
+        }
+    }
+    var btn = document.querySelectorAll('#btn')
+    btn.addEventListener('click', view)
+
+    get = () => {
+        var input = document.getElementsByClassName('input')[1].value
+    console.log(input)
+    }
+    let name = "Jess"
+    name = 'Jessy'
+    const time = '1pm'
+
+    // Arrow function
+    hey =()=> ("Hey Jess")
+    
+    console.log(name,time, hey())
+
+    // Ternary operators
+    name !== "" ? console.log("Pass") : console.log("Denied")
+
+    // 
+    testTime = () => {
+        console.log("Hey Jess!")
+    }
+    setTimeout(testTime, 2000)
+</script>
+</html>

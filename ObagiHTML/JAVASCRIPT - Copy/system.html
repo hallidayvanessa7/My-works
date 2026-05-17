@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <input type="text" placeholder="Input Name" id="inputn" style="margin: 20px; padding: 20px; font-size: 18px;"></input> <br>
+        <input type="email" placeholder="Input Email" id="inpute" style="margin: 20px; padding: 20px; font-size: 18px;"></input> <br>
+        <input type="password" placeholder="*******" id="inputp" style="margin: 20px; padding: 20px; font-size: 18px;"></input> <br>
+        <button onclick="info()" style="padding: 10px;">Show</button>
+        <p id="say" style="font-size: 30px; font-family: 'Franklin Gothic Medium';"></p>
+    </center>
+</body>
+<script>
+    function info(){
+        var name = document.getElementById('inputn').value
+        var email = document.getElementById('inpute').value
+        var password = document.getElementById('inputp').value
+         document.getElementById('say').innerHTML = ( "Your updated information is as follows: Name = " + name + ", Email = " + email + ", Password = " + password )
+    }
+</script>
+</html>

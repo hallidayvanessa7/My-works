@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Evil Button 😈</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: #b00764;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+    }
+
+    #evilBtn {
+      position: absolute;
+      padding: 40px 50px;
+      background-color: #2f3232;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 32px;
+      transition: 0.6s ease;
+    }
+  </style>
+</head>
+<body>
+  <button id="evilBtn">Click Me 😈</button>
+
+  <script>
+    const button = document.getElementById("evilBtn");
+
+    button.addEventListener("mouseover", () => {
+      const randomX = Math.floor(Math.random() * (window.innerWidth - 100));
+      const randomY = Math.floor(Math.random() * (window.innerHeight - 50));
+      button.style.left = randomX + "px";
+      button.style.top = randomY + "px";
+    });
+  </script>
+</body>
+</html>

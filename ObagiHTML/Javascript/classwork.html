@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+
+    <center>
+        <p id="lamb"></p>
+
+        <input id="num1">
+        <input id="num2">
+
+        <button onclick="addNums()">ADD</button>
+    </center>
+
+
+</body>
+
+<script>
+
+    function addNums() {
+
+        var input1 = Number(document.getElementById('num1').value )
+        var input2 = Number(document.getElementById('num2').value )
+
+
+
+        var sum = input1 + input2
+
+        document.getElementById('lamb').innerHTML = sum
+
+    } 
+
+
+</script>
+</html>

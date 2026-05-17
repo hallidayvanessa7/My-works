@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOES Home</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply custom gold and font configuration */
+        :root {
+            --app-gold: #D4AF37;
+            --app-dark-bg: #101010;
+        }
+
+        /* Subtle dark texture background to match the design's mood */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--app-dark-bg);
+            background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 80%),
+                              repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.2) 0, rgba(0, 0, 0, 0.2) 1px, transparent 1px, transparent 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: white; /* Default text color */
+        }
+        
+        /* Custom styles for the elegant title */
+        .title-serif {
+            font-family: 'Georgia', serif; 
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        /* Utility classes for the specific gold color */
+        .text-app-gold { color: var(--app-gold); }
+        .border-app-gold { border-color: var(--app-gold); }
+
+        /* Card styles for the features grid */
+        .feature-card {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--app-gold);
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+            border-color: #FFD700;
+        }
+        
+        /* Toast Container for messages */
+        .toast-container {
+            /* Adjust bottom position to be above the fixed navbar */
+            bottom: calc(4rem + 1rem); /* 4rem for navbar height + 1rem margin */
+        }
+    </style>
+</head>
+<body class="selection:bg-app-gold selection:text-app-dark-bg">
+    
+    <!-- Main Content Container -->
+    <main class="flex-grow p-6 sm:p-10 pb-20"> <!-- Added pb-20 for bottom padding above navbar -->
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Header -->
+            <header class="text-center mb-10">
+                <h1 class="title-serif text-4xl sm:text-5xl text-app-gold mb-1">CLOES</h1>
+                <p class="text-lg tracking-widest text-gray-400">Home Dashboard</p>
+            </header>
+
+            <!-- Features Grid -->
+            <div id="features-grid" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                
+                <!-- Feature Card Template -->
+                <div data-feature="VIBE COINS" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-coins text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">VIBE COINS</p>
+                </div>
+                
+                <div data-feature="FIND ECHOES" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-bullhorn text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">FIND ECHOES</p>
+                </div>
+
+                <div data-feature="HELP AND SUPPORT" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-question-circle text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">HELP & SUPPORT</p>
+                </div>
+
+                <div data-feature="MUSE AI" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-brain text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">MUSE AI</p>
+                </div>
+
+                <div data-feature="VIBE VIDEOS" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-video text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">VIBE VIDEOS</p>
+                </div>
+
+                <div data-feature="BRUSH AND ART PALLETTE" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-palette text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">BRUSH & PALLETTE</p>
+                </div>
+
+                <div data-feature="VIBE CHANGER" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-sliders-h text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">VIBE CHANGER</p>
+                </div>
+
+                <div data-feature="CALCULATOR" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-calculator text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">CALCULATOR</p>
+                </div>
+
+                <div data-feature="MUSE MEMOS" class="feature-card p-6 rounded-xl cursor-pointer text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-sticky-note text-5xl text-app-gold mb-3"></i>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-gray-200">MUSE MEMOS</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-black/70 backdrop-blur-sm border-t border-app-gold/20 shadow-2xl z-40">
+        <div class="flex justify-around items-center h-16 max-w-lg mx-auto">
+            <!-- Home (Active) -->
+            <a href="#" id="nav-home" class="text-app-gold text-2xl p-2 transition duration-150 hover:text-white">
+                <i class="fas fa-home"></i>
+            </a>
+            <!-- Search -->
+            <a href="#" id="nav-search" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-search"></i>
+            </a>
+            <!-- Profile (User Circle) -->
+            <a href="#" id="nav-profile" class="text-gray-500 text-2xl p-2 transition duration-150 hover:text-app-gold">
+                <i class="fas fa-user-circle"></i>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        /**
+         * Simple Toast/Notification Box utility function.
+         * @param {string} message The message to display to the user.
+         * @param {string} type 'gold' for success/info, 'error' for errors.
+         */
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container') || document.createElement('div');
+            toastContainer.className = 'toast-container fixed bottom-5 right-5 z-50 space-y-2';
+            document.body.appendChild(toastContainer);
+
+            const toast = document.createElement('div');
+            toast.className = `p-3 rounded-lg shadow-xl text-sm transition-opacity duration-300`;
+            
+            if (type === 'gold') {
+                // Use explicit colors for toast since JS doesn't access CSS variables easily
+                toast.classList.add('bg-[#D4AF37]', 'text-[#101010]');
+            } else {
+                toast.classList.add('bg-gray-700', 'text-white');
+            }
+
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Feature Card Click Handlers
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    e.preventDefault(); // Prevent any default link behavior
+                    const featureName = card.dataset.feature;
+                    showToast(`${featureName} feature is coming soon!`, 'gold');
+                });
+            });
+
+            // 2. Navigation Bar Click Handlers
+            const navSearch = document.getElementById('nav-search');
+            const navProfile = document.getElementById('nav-profile');
+
+            navSearch.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Search is coming soon!", 'info');
+            });
+
+            navProfile.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("Profile settings are coming soon!", 'info');
+            });
+            
+            // The Home icon (nav-home) is active and clicking it does nothing, as we are already home.
+            document.getElementById('nav-home').addEventListener('click', (e) => e.preventDefault());
+        });
+    </script>
+    
+    <body>
+    <h1>Hello from External Script!</h1>
+    <script src="script.js"></script> 
+    <!-- The script tag is usually placed before the closing </body> tag -->
+</body>
+
+<body>
+    <h1>Hello from External Script!</h1>
+    <script src="Cloes Vibe videos.html"></script> 
+    <!-- The script tag is usually placed before the closing </body> tag -->
+</body>
+</html>
+
+</body>
+</html>
+

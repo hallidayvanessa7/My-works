@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .child{
+            width: 400px;
+            height: 200px;
+            background: chocolate;
+        }
+
+        .parent{
+            display: flex;
+            gap: 5px;
+        }
+
+        @media(max-width: 810px){
+            .parent{
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width: 600px){
+            .parent{
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        *
+        {
+            text-align: center;
+            font-family: 'Lucida Sans';
+            font-size: 30px;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <section class="parent">
+        <div class="child">School</div>
+        <div class="child">is my</div>
+        <div class="child">Cardio</div>
+        <div class="child">and</div>
+        <div class="child">i need</div>
+        <div class="child">a</div>
+        <div class="child">Breakkk!</div>
+    </section>
+</body>
+</html>

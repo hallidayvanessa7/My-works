@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .child{
+            background: tomato;
+            height: 100px;
+        }
+        .parent{
+            display: grid;
+            grid-template-columns: repeat(6,1fr);
+            gap: 5px;
+        }
+
+        @media(max-width: 768px){
+            .parent{
+             grid-template-columns: repeat(3, 2fr); 
+            }
+        }
+
+        @media(max-width: 510px){
+            .parent{
+                grid-template-columns: repeat(2, 3fr);   
+            }
+        }
+
+        @media(max-width: 390px){
+            .parent{
+                grid-template-columns: repeat(1, 6fr);
+            }
+        }
+
+        *
+        {
+            text-align: center;
+            color: white;
+            font-size: 40px;
+            font-family: monospace;
+        }
+
+    </style>
+</head>
+<body>
+    <section class="parent">
+        <div class="child">School</div>
+        <div class="child">is my</div>
+        <div class="child">Cardio</div>
+        <div class="child">and</div>
+        <div class="child">i need</div>
+        <div class="child">a</div>
+        <div class="child">Breakkk!</div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Grid in css</title>
+
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+
+                font-size: 30px;
+                text-align: center;
+                font-family: 'Franklin Gothic Medium';
+            }
+
+            .child{
+                background: chartreuse;
+                padding: 30px;
+            }
+
+            .child:nth-child(even){
+                background: chocolate;
+                padding: 30px;
+            }
+
+            .parent-container{
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+
+                column-gap: 0px;
+                grid-auto-rows: 100px;
+                grid-template-rows: 200px;
+            }
+
+            .child6{
+             align-self:flex-end;
+             background-color: chartreuse;
+             padding:35px;   
+            }
+
+        </style>
+
+    </head>
+
+
+    <body>
+        
+        <section class="parent-container">
+            <section class="child child2">code</section>
+            <section class="child child3">eat</section>
+            <section class="child child4">learn</section>
+            <section class="child child5">sleep</section>
+            <section class="child6">repeat-</section>
+            <section class="child child7">all year</section>
+        </section>
+
+    </body>
+
+</html>

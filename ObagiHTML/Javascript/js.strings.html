@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <textarea id="text"></textarea>
+    <button onclick="filterWords()">Post</button>
+
+    <p id="lamb"></p>
+    
+</body>
+
+<script>
+
+
+function filterWords() {
+    //get user input
+    var input = document.getElementById('text').value
+
+    console.log(input)
+
+    //find words and clean
+    var newString = input.replace('cunt', 'c*nt')
+    var newString1 = newString.replace('nigga', 'n*gga');
+    var newString2 = newString1.replace('killer', 'k*ller');
+    var newString3 = newString2.replace('bitch', 'b*tch');
+
+
+    //display clean word
+    document.getElementById('lamb').innerHTML = newString3
+}
+</script>
+</html>

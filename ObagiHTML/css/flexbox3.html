@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Flexbox in css</title>
+    <style>
+        *
+        {
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+
+        .parent-container
+        {
+            display: flex;
+            padding: 50px;
+            gap: 20px;
+            align-items: center;
+
+        }
+        
+        .image img
+        {
+            width: 500px;
+            border-radius: 50px;
+        }
+
+        .text
+        {
+            width: 700%;
+            text-align: center;
+        }
+
+        .text p{
+            line-height: 30px;
+        }
+    </style>
+
+
+    </head>
+
+    <body>
+        <div class="parent-container">
+            <div class="text">
+                <h1>Vanessa</h1>
+                <p>
+                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sequi, cum tempora, ipsum, quia saepe suscipit velit incidunt dolore maxime alias aliquid fuga aliquam ullam hic eius culpa pariatur perferendis? Repellendus, aperiam recusandae, necessitatibus quaerat perspiciatis exercitationem, corrupti doloribus voluptas ullam adipisci vel quo. Officiis aperiam perspiciatis eius rerum, expedita perferendis?
+                </p>
+            </div>
+            <div class="image">
+                <img src="../Media/image/Screenshot 2025-05-18 161127.png"alt="">
+            </div>
+        </div>
+    </body>
+</html>

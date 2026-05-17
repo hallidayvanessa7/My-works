@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="js/bootstrap.min.js"></script>
+</head>
+    <style>
+        body { background-color: #060606; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; flex-direction: column; }
+        img { max-width: 80%; border-radius: 10px; border: 5px solid #27598a; }
+        .btn-back { position: absolute; top: 20px; left: 20px; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="btn btn-outline-primary btn-back">← Back to Dashboard</a>
+    <h1 id="page-title">Page</h1>
+    <p>Showing Class A</p>
+    <img src="Image/1768493153623.jpg" alt="Classroom A">
+
+    <img src="Image/144.png" alt="">
+       <h1>You are not connected to an internet source,</h1>
+    <h1>check these out while you wait</h1>
+     <img src="Image/144.png" alt="">
+
+    <img src="Image/1768493153623.jpg" alt="">
+     <img src="Image/Screenshot 2026-01-12 140302.png" alt="">
+
+
+
+    <script>
+       
+        const urlParams = new URLSearchParams(window.location.search);
+        const pageName = urlParams.get('page') || 'Section';
+        document.getElementById('page-title').innerText = pageName;
+        
+     
+        const img = document.getElementById('classroom-img');
+        img.src = https://loremflickr.com/800/600/classroom?lock=${Math.floor(Math.random() * 1000)};
+    </script>
+</body>
+</html>

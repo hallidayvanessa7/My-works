@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Music Player</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use the 'Inter' font and a custom color palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#0f172a', // Slate-900 equivalent
+                        'accent-neon': '#8b5cf6', // Violet-500
+                        'accent-light': '#a78bfa', // Violet-400
+                        'card-bg': 'rgba(255, 255, 255, 0.05)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px #a78bfa, 0 0 20px #8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom styles for the spinning effect and pulsing visualizer -->
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse-light {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(167, 139, 250, 0); }
+        }
+
+        .vinyl-spin {
+            animation: spin 10s linear infinite;
+        }
+
+        .pulsing-effect {
+            animation: pulse-light 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        /* Hide scrollbar for a cleaner look */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-primary-dark font-sans text-white min-h-screen p-4 md:p-8 hide-scrollbar">
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- NOW PLAYING (Glassmorphism Card) -->
+        <header id="player-card" class="relative rounded-2xl p-6 md:p-10 border border-white/10 shadow-2xl overflow-hidden
+                                       bg-card-bg backdrop-blur-xl transition duration-500">
+            <!-- Glass Overlay/Glow Effect -->
+            <div class="absolute inset-0 bg-accent-neon opacity-10 filter blur-3xl -z-10"></div>
+            
+            <div class="flex flex-col lg:flex-row lg:space-x-10">
+                
+                <!-- Album Art & Vinyl Effect -->
+                <div class="relative w-full lg:w-1/3 flex-shrink-0 mb-6 lg:mb-0">
+                    <div id="album-container" class="relative w-full aspect-square rounded-full shadow-neon p-2">
+                        <!-- Simulated Vinyl Ring -->
+                        <div class="absolute inset-0 border-8 border-white/20 rounded-full vinyl-spin"
+                             data-playing="true" id="vinyl-ring"></div>
+                        
+                        <!-- Album Art Placeholder -->
+                        <img src="https://placehold.co/500x500/8b5cf6/ffffff?text=ALBUM+ART"
+                             alt="Current Album Art"
+                             class="w-full h-full object-cover rounded-full pulsing-effect"
+                             id="album-art"
+                             onerror="this.onerror=null; this.src='https://placehold.co/500x500/333/fff?text=No+Image'">
+
+                        <!-- Center Hole -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-4 h-4 rounded-full bg-primary-dark border-2 border-white/50"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track Details and Controls -->
+                <div class="flex flex-col justify-between w-full lg:w-2/3">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-accent-light mb-2">NOW TUNING IN</p>
+                        <h1 id="track-title" class="text-4xl md:text-5xl font-extrabold mb-1 leading-tight">
+                            Cosmic Drift
+                        </h1>
+                        <h2 id="artist-name" class="text-xl md:text-2xl text-white/70 mb-6">
+                            by Nebula Pilots
+                        </h2>
+
+                        <!-- Progress Bar (Highly Stylized) -->
+                        <div class="space-y-2 mb-8">
+                            <div class="relative h-1 bg-white/20 rounded-full">
+                                <div id="progress-bar" class="h-1 bg-accent-light rounded-full shadow-neon transition-all duration-100 ease-linear" style="width: 0%;"></div>
+                            </div>
+                            <div class="flex justify-between text-sm text-white/50">
+                                <span id="current-time">0:00</span>
+                                <span id="duration">3:45</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Player Controls -->
+                    <div class="flex items-center space-x-6">
+                        <!-- Previous -->
+                        <button class="text-white/50 hover:text-accent-light transition" aria-label="Previous Track">
+                            <svg class="w-8 h-8 md:w-10 md:h-10 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                        </button>
+                        
+                        <!-- Play/Pause Button -->
+                        <button id="play-pause-btn" class="w-16 h-16 md:w-20 md:h-20 bg-accent-neon rounded-full flex items-center justify-center shadow-lg shadow-accent-neon/50 transform transition duration-300 hover:scale-110 active:scale-95" aria-label="Play or Pause">
+                            <!-- Play Icon (Default) -->
+                            <svg id="play-icon" class="w-8 h-8 fill-white" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <!-- Pause Icon (Hidden) -->
+                            <svg id="pause-icon" class="w-8 h-8 fill-white hidden" viewBox="0 0 24 24">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Next -->
+                        <button class="text-white/50 hover:text-accent-light transition" aria-label="Next Track">
+                            <svg class="w-8 h-8 md:w-10 md:h-10 fill-current" viewBox="0 0 24 24"><path d="M16 6v12h2V6zM9.5 6l8.5 6-8.5 6z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- --- UP NEXT / RECOMMENDATIONS --- -->
+        <section>
+            <h3 class="text-2xl font-bold mb-6 mt-10 tracking-wider">UP NEXT & INFINITE REPLAY</h3>
+            
+            <div id="playlist" class="space-y-4">
+                <!-- Playlist Item 1 -->
+                <div class="flex items-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition cursor-pointer group">
+                    <div class="text-lg font-bold w-12 text-center text-white/50 group-hover:text-accent-light">01</div>
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium">Quantum Leap</p>
+                        <p class="text-sm text-white/70">Astro-Gnome</p>
+                    </div>
+                    <span class="text-white/50 text-sm">3:12</span>
+                </div>
+                
+                <!-- Playlist Item 2 (Currently Playing Visual Hint) -->
+                <div class="flex items-center p-4 rounded-xl bg-card-bg border border-accent-light/50 transition cursor-pointer group shadow-neon/10">
+                    <div class="text-lg font-bold w-12 text-center text-accent-light">02</div>
+                    <div class="flex-grow">
+                        <p class="text-lg font-bold text-accent-light">Echoes of Jupiter</p>
+                        <p class="text-sm text-white/70">Saturn Ring Trio</p>
+                    </div>
+                    <!-- Visualizer Animation (Inline SVG) -->
+                    <svg class="w-8 h-6 mr-2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="6" width="3" height="12" fill="#a78bfa">
+                            <animate attributeName="height" values="12;6;12" dur="0.8s" repeatCount="indefinite" />
+                        </rect>
+                        <rect x="10" y="3" width="3" height="18" fill="#a78bfa">
+                            <animate attributeName="height" values="18;12;18" dur="1s" repeatCount="indefinite" />
+                        </rect>
+                        <rect x="18" y="9" width="3" height="6" fill="#a78bfa">
+                            <animate attributeName="height" values="6;15;6" dur="0.6s" repeatCount="indefinite" />
+                        </rect>
+                    </svg>
+                    <span class="text-accent-light text-sm">4:55</span>
+                </div>
+
+                <!-- Playlist Item 3 -->
+                <div class="flex items-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition cursor-pointer group">
+                    <div class="text-lg font-bold w-12 text-center text-white/50 group-hover:text-accent-light">03</div>
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium">Zero Gravity Ballad</p>
+                        <p class="text-sm text-white/70">The Orbiters</p>
+                    </div>
+                    <span class="text-white/50 text-sm">2:48</span>
+                </div>
+                
+                <!-- Playlist Item 4 -->
+                <div class="flex items-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition cursor-pointer group">
+                    <div class="text-lg font-bold w-12 text-center text-white/50 group-hover:text-accent-light">04</div>
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium">Hyperloop Dreams</p>
+                        <p class="text-sm text-white/70">Cyber-Synth Unit</p>
+                    </div>
+                    <span class="text-white/50 text-sm">3:30</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const progressBar = document.getElementById('progress-bar');
+        const vinylRing = document.getElementById('vinyl-ring');
+        const albumArt = document.getElementById('album-art');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+
+        // Initial State
+        let isPlaying = false;
+        let elapsedSeconds = 0;
+        const totalDurationSeconds = 225; // 3:45
+
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = Math.floor(totalSeconds % 60).toString().padStart(2, '0');
+            return `${minutes}:${seconds}`;
+        }
+
+        // Set initial duration
+        durationEl.textContent = formatTime(totalDurationSeconds);
+
+        function updatePlayerVisuals() {
+            if (isPlaying) {
+                // Show Pause, Hide Play
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                // Start Spin and Pulse
+                vinylRing.classList.add('vinyl-spin');
+                albumArt.classList.add('pulsing-effect');
+                playPauseBtn.classList.add('shadow-neon/50');
+
+            } else {
+                // Show Play, Hide Pause
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                // Pause Spin and Pulse
+                vinylRing.classList.remove('vinyl-spin');
+                albumArt.classList.remove('pulsing-effect');
+                playPauseBtn.classList.remove('shadow-neon/50');
+            }
+        }
+
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            updatePlayerVisuals();
+            
+            // Show a message instead of alert
+            const message = isPlaying ? "Playback started." : "Playback paused.";
+            console.log(message); // Log for debugging
+            showMessage(message);
+        }
+
+        let animationFrame;
+
+        // The game loop for time simulation
+        function simulateTime(timestamp) {
+            if (!simulateTime.startTime) {
+                simulateTime.startTime = timestamp;
+            }
+
+            if (isPlaying) {
+                // Calculate time elapsed based on the real time since the function started
+                const delta = (timestamp - simulateTime.startTime) / 1000;
+                
+                // Simulate fast time for effect, or use real time if preferred (currently using real time)
+                elapsedSeconds = (elapsedSeconds + delta) % totalDurationSeconds;
+
+                const progressPercent = (elapsedSeconds / totalDurationSeconds) * 100;
+
+                progressBar.style.width = `${progressPercent}%`;
+                currentTimeEl.textContent = formatTime(elapsedSeconds);
+
+                // Reset for smooth delta calculation next frame
+                simulateTime.startTime = timestamp;
+            } else {
+                // If paused, reset the start time so delta is correct when resumed
+                simulateTime.startTime = timestamp;
+            }
+
+            // Request the next frame
+            animationFrame = requestAnimationFrame(simulateTime);
+        }
+        
+        // Start the simulation loop
+        animationFrame = requestAnimationFrame(simulateTime);
+
+
+        playPauseBtn.addEventListener('click', togglePlayPause);
+        
+        // --- Custom Message Box Implementation (No alert/confirm) ---
+        function showMessage(text) {
+            let msgBox = document.getElementById('custom-message-box');
+            if (!msgBox) {
+                msgBox = document.createElement('div');
+                msgBox.id = 'custom-message-box';
+                msgBox.className = 'fixed bottom-4 right-4 z-50 bg-white text-primary-dark p-3 rounded-lg shadow-2xl transition-opacity duration-300 opacity-0';
+                document.body.appendChild(msgBox);
+            }
+            
+            msgBox.textContent = text;
+            msgBox.classList.remove('opacity-0');
+            msgBox.classList.add('opacity-100');
+
+            // Automatically hide after 3 seconds
+            clearTimeout(msgBox.timer);
+            msgBox.timer = setTimeout(() => {
+                msgBox.classList.remove('opacity-100');
+                msgBox.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        // Initialize state on load
+        window.onload = () => {
+             // Set up the initial state to paused
+            isPlaying = false;
+            updatePlayerVisuals();
+        };
+
+    </script>
+</body>
+</html>
+

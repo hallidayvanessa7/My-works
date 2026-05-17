@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <script src="js/bootstrap.min.js"></script>
+</head>
+<body class="bg-light p-5">
+    <div class="container bg-white p-4 shadow-sm rounded">
+        <a href="index.html" class="btn btn-link mb-3 p-0">← Back to Dashboard</a>
+        <div class="row">
+            <div class="col-md-4 border-end">
+                <h3>People List</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Alice Thompson</li>
+                    <li class="list-group-item">Aarcus Aurelius</li>
+                    <li class="list-group-item">Aira Jenkins</li>
+                    <li class="list-group-item">Alec Hart</li>
+                    <li class="list-group-item">Amira Roberts</li>
+                </ul>
+            </div>
+            <div class="col-md-8">
+                <h3>Performance Analytics</h3>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('barChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [12, 19, 3, 5, 2],
+                    backgroundColor: '#0d6efd'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>

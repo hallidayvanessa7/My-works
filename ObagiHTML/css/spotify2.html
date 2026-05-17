@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-MG+tfLn2AKCH2bg7W7z1Z5gAHu7MPfjU1cNQ69uEK6PC3NEOdLYA9LZJZ/CnUn9dE1ld60P0dSBi2kHuA9gGOg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+   <title>Spotify Login Page</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: rgb(24, 23, 23);
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background-color: transparent;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      color: white;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      display: block;
+      border: 3px solid #333;
+    }
+
+    .login-box h1 {
+      margin-bottom: 25px;
+    }
+
+    ul.login-options {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    ul.login-options li {
+      margin: 10px 0;
+    }
+
+    ul.login-options button {
+      width: 100%;
+      max-width: 375px;
+      padding: 12px;
+      border: 2px solid lightcyan;
+      border-radius: 20px;
+      background-color: black;
+      color: white;
+      font-size: 1rem;
+      text-transform: capitalize;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    ul.login-options button i {
+      font-size: 1.2rem;
+    }
+
+    ul.login-options button:hover {
+      color: lawngreen;
+      border-color: black;
+    }
+
+    .login-box p {
+      margin-top: 15px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .login-box p:hover {
+      color: wheat;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="../Media/image/SPOTIFY.jpeg" alt="Spotify Logo" class="logo" />
+    <h1>Log in to Spotify</h1>
+    <ul class="login-options">
+      <li><button><i class="fas fa-envelope"></i> Continue with Email</button></li>
+      <li><button><i class="fab fa-apple"></i> Continue with Apple</button></li>
+      <li><button><i class="fab fa-facebook-f"></i> Continue with Facebook</button></li>
+      <li><button><i class="fas fa-phone"></i> Continue with Phone Number</button></li>
+      <li><button><i class="fab fa-google"></i> Continue with Google</button></li>
+    </ul>
+    <p>Don't have an account?</p>
+    <p>Create one :)</p>
+  </div>
+</body>
+</html>

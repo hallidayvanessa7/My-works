@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        const person = {
+            firstname: 'Vanessa',
+            lastname: 'Isaac',
+            isnigerian: 'True',
+            gender: 'Female',
+            age: '17'
+        };
+
+        // dot anotation
+        console.log(typeof person);
+        console.log(person);
+        console.log(person.gender);
+
+        // bracket anotation
+        console.log(person['age']);
+
+        const phone = {
+            brand: 'Apple',
+            model: 'Iphone xr',
+            price: 220000,
+            date: '2018',
+            storage: '128gb',
+            pictureQuality: function(){
+                console.log('Best picture at that time');
+            },
+            gethot: function(){
+                console.log('It can boil water');
+            },
+        }
+        phone.pictureQuality();
+
+        console.log();
+
+    </script>
+</body>
+</html>

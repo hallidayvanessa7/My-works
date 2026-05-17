@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSE | Professional Animation Suite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --muse-dark: #121212;
+            --muse-sidebar: #1e1e26;
+            --muse-accent: #8a2be2; /* Electric Violet */
+            --muse-cyan: #00f2ff;
+            --muse-text: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--muse-dark);
+            color: var(--muse-text);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            background-color: var(--muse-sidebar);
+            border-bottom: 1px solid #333;
+            padding: 0.5rem 1rem;
+        }
+
+        /* Sidebar Tools */
+        .tool-sidebar {
+            width: 70px;
+            background-color: var(--muse-sidebar);
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .tool-icon {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: color 0.2s;
+            color: #888;
+        }
+
+        .tool-icon:hover, .tool-icon.active {
+            color: var(--muse-cyan);
+        }
+
+        /* Canvas Area */
+        .canvas-container {
+            flex-grow: 1;
+            background-color: #2a2a2a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        #animation-canvas {
+            background-color: white;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            max-width: 90%;
+            max-height: 80%;
+            aspect-ratio: 16/9;
+        }
+
+        /* Timeline Region */
+        .timeline-footer {
+            height: 180px;
+            background-color: var(--muse-sidebar);
+            border-top: 1px solid #333;
+            padding: 10px;
+        }
+
+        .frame-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .frame-thumb {
+            min-width: 120px;
+            height: 70px;
+            background: #333;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .frame-thumb.active {
+            border-color: var(--muse-accent);
+            background: #444;
+        }
+
+        .btn-muse {
+            background-color: var(--muse-accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-muse:hover {
+            background-color: #7224bc;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <span class="navbar-brand fw-bold text-white"><i class="bi bi-pentagon-half me-2"></i>MUSE</span>
+            <div class="d-flex align-items-center">
+                <span class="badge bg-dark border border-secondary me-3">1080p | 24 FPS</span>
+                <button class="btn btn-sm btn-outline-light me-2">Export</button>
+                <button class="btn btn-sm btn-muse px-3">Share</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="d-flex flex-grow-1">
+        <aside class="tool-sidebar">
+            <i class="bi bi-brush tool-icon active" title="Brush"></i>
+            <i class="bi bi-eraser tool-icon" title="Eraser"></i>
+            <i class="bi bi-cursor-fill tool-icon" title="Select"></i>
+            <i class="bi bi-paint-bucket tool-icon" title="Fill"></i>
+            <i class="bi bi-type tool-icon" title="Text"></i>
+            <hr class="w-75 border-
